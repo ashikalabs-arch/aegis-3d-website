@@ -1,0 +1,33 @@
+/* Chapter IV's words, over Helios's painting. They keep to the left third, where his sky and the roof are, and
+   leave him, the plug and the sun clear. By day they are ink on gold; after the sun has gone down they are cream on
+   the dark (.night). Nothing lies behind them. Page content: they ride at the scroll's own speed. */
+#scroll #solar { position: relative; z-index: 3; pointer-events: none; }
+.sunny { position: absolute; top: calc(var(--at) * 100vh); left: 17vw; width: 25vw; margin: 0; color: #1c1430; }
+/* his title is one short word, so it is set larger, and it passes at the left of him, never over his face */
+#type-solar .block { right: 34%; }
+#type-solar h2 { font-size: 15.5cqw; }
+.sunny.woken { left: 15.4vw; width: 23.5vw; } /* (it stops short of the plug) */
+/* a thin white frame round each block, with the site's corner. The words
+   sit inside it with room round them. */
+/* (with the frame the blocks moved a little left, toward the ruler, and narrowed, so the frame keeps clear of Helios's
+   hand and the plug: the words were at 17vw and 25vw wide) */
+.sunny { --pad: 2.1vw; box-sizing: border-box; left: 13.6vw; width: calc(22vw + 2 * var(--pad)); padding: calc(var(--pad) * 0.95) var(--pad) var(--pad); border: 1.5px solid rgba(255, 255, 255, 0.92); border-radius: var(--corner); }
+.sunny.woken { left: 13.1vw; width: calc(21.5vw + 2 * var(--pad)); }
+.sunny .tally span { white-space: nowrap; } /* "panels awake" on one line in the narrower block */
+.sunny .sentence { margin: 0; font-family: "Fraunces Variable", serif; font-weight: 560; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; font-size: clamp(2rem, 4.1vw, 4.8rem); line-height: 1.04; letter-spacing: -0.028em; text-wrap: balance; }
+.sunny .sentence .cap { font-style: italic; font-weight: 300; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; font-size: 1.75em; line-height: 0.7; margin-right: -0.02em; vertical-align: -0.06em; }
+.sunny .layer { margin: 0 0 1vw; font-family: "Inter Tight Variable", sans-serif; font-weight: 600; font-size: clamp(0.72rem, 0.85vw, 1rem); letter-spacing: 0.34em; text-transform: uppercase; }
+.sunny h3 { margin: 0; font-family: "Fraunces Variable", serif; font-weight: 800; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; font-size: clamp(2.2rem, 4.1vw, 4.9rem); line-height: 0.98; letter-spacing: -0.028em; text-wrap: balance; }
+.sunny .line { margin: 1.4vw 0 0; font-family: "Fraunces Variable", serif; font-variation-settings: "opsz" 40; font-size: clamp(1rem, 1.4vw, 1.65rem); line-height: 1.34; }
+/* the count under the sentence runs with the wave, while both are in view (solar.js, awake) */
+.sunny .tally { display: flex; align-items: baseline; gap: 0.7vw; margin: 1.6vw 0 0; font-family: "Inter Tight Variable", sans-serif; font-weight: 700; font-size: clamp(0.95rem, 1.35vw, 1.6rem); }
+.sunny .tally b { font-weight: 800; font-size: clamp(2.6rem, 4.6vw, 5.4rem); line-height: 1; color: #c2410c; font-variant-numeric: tabular-nums; letter-spacing: -0.035em; }
+.sunny.night { color: #fbf3df; }
+.sunny .cta { pointer-events: auto; display: inline-block; margin-top: 2.2vw; padding: 1.05em 2.1em; border-radius: 999px; background: #ff7a1f; color: #1d1a16; text-decoration: none; text-shadow: none; font-family: "Inter Tight Variable", sans-serif; font-weight: 700; font-size: clamp(0.8rem, 0.95vw, 1.05rem); letter-spacing: 0.14em; text-transform: uppercase; transition: transform 0.25s ease, background 0.25s ease; }
+@media (hover: hover) and (pointer: fine) { .sunny .cta:hover { transform: translateY(-2px); background: #ff8c3a; } }
+/* the menu over the glittering roofs: a closer, darker shadow under its lines (main.js adds .over-city) */
+#type-cover .menu.over-city a:not(.on-paper) { opacity: 1; }
+#type-cover .menu.over-city a.here { opacity: 1; }
+
+/* the link to chapter IV lands where its title is in full view */
+#scroll #solar { scroll-margin-top: -50vh; }

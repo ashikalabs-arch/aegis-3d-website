@@ -1,0 +1,180 @@
+/* ---- The site's type, set by Ashika Lab's own typography: Fraunces + Geist. index.html puts the class `ashika` on <html> unless the
+   address carries ?classic, which shows the type the site had before.
+   The guide's rules, as applied here:
+   - two fonts only: Fraunces for headlines, Geist for everything else (running text, buttons, links, navigation, labels)
+   - Fraunces never below 24 px, and in plain weights only (Display 360, H1 380, H2 400, H3 450), no "soft" or "wonky"
+   - labels: Geist 500, capitals, tracked +0.14em; nothing else in capitals (buttons and links lose theirs)
+   - body: Geist 400, line 1.55; buttons and links: Geist 500, tracked +0.02em
+   Sizes are the site's own (its type is far larger than a normal page's), except where a rule above forces a change.
+   Every selector repeats the original one under html.ashika, so it always wins. */
+@font-face {
+  font-family: "Geist"; src: url("/fonts/Geist.ttf") format("truetype"); font-weight: 100 900; font-display: block;
+}
+html.ashika {
+  --fr: "Fraunces Variable", serif;
+  --ge: "Geist", sans-serif;
+  --plain: "SOFT" 0, "WONK" 0; /* the optical size follows the size by itself */
+}
+/* the plain Fraunces, everywhere it is used */
+html.ashika :is(h1, h2, h3, b, p, span, a, i, dd) { font-variation-settings: var(--plain); }
+
+/* ---------- Display (360): the giant words */
+html.ashika .chapter h2,
+html.ashika .aloft h3,
+html.ashika #paper-3 .years,
+html.ashika .panel .gauge-number b {
+  font-family: var(--fr); font-weight: 360; letter-spacing: -0.03em;
+}
+html.ashika #paper-3 .deed h3 { font-family: var(--fr); font-weight: 360; letter-spacing: -0.03em; }
+
+/* ---------- H1 (380): statements and big headlines */
+html.ashika .paper .statement,
+html.ashika .say .sentence,
+html.ashika .sunny .sentence,
+html.ashika #last h2,
+html.ashika #paper-3 .roof-note b,
+html.ashika .sunny h3,
+html.ashika #paper-1 .gale-word h3,
+html.ashika .booking h2 {
+  font-family: var(--fr); font-weight: 380; letter-spacing: -0.025em;
+}
+html.ashika .sunny .tally b,
+html.ashika .aloft .tally b { font-family: var(--fr); font-weight: 380; letter-spacing: -0.025em; }
+/* the large first letter of a sentence: upright and plain, no more soft italic */
+html.ashika .say .cap,
+html.ashika .sunny .sentence .cap { font-style: normal; font-weight: 360; font-variation-settings: var(--plain); }
+/* the company's name: kept in capitals (it is a name, written so), in the headline font's plain weight */
+html.ashika #type-cover .name { font-family: var(--fr); font-weight: 380; letter-spacing: 0.08em; }
+html.ashika #enter b { font-family: var(--fr); font-weight: 380; font-variation-settings: var(--plain); }
+
+/* ---------- H2 (400) and H3 (450) */
+html.ashika .paper h3,
+html.ashika .over h3,
+html.ashika .panel h3 { font-family: var(--fr); font-weight: 400; letter-spacing: -0.015em; }
+html.ashika .aloft .line { font-family: var(--fr); font-weight: 450; letter-spacing: -0.01em; line-height: 1.2; }
+html.ashika #paper-3 .deed p.promise { font-family: var(--fr); font-weight: 400; }
+html.ashika #paper-3 .deed dd { font-family: var(--fr); font-weight: 450; }
+
+/* ---------- Geist: everything else */
+html.ashika #book,
+html.ashika #book-here,
+html.ashika #scroll .over,
+html.ashika #scroll .panel,
+html.ashika .paper,
+html.ashika #last footer,
+html.ashika .aloft .tally,
+html.ashika .sunny .tally,
+html.ashika #bar .bar-side { font-family: var(--ge); }
+
+/* body: Geist 400 */
+html.ashika #type-cover .does {
+  font-family: var(--ge); font-style: normal; font-weight: 400; font-size: 1.3cqw; line-height: 1.5; letter-spacing: 0;
+}
+html.ashika .over p:not(.label),
+html.ashika .panel .panel-words > p:not(.label),
+html.ashika .panel .panel-foot,
+html.ashika .panel .also li,
+html.ashika .panel .gauge li,
+html.ashika .paper .words p:not(.count),
+html.ashika .paper .picture.coming figcaption,
+html.ashika .paper .tracker li,
+html.ashika .paper .also li,
+html.ashika #paper-3 .roof-note p,
+html.ashika #paper-1 .gale-word p:not(.label),
+html.ashika .booking .done p,
+html.ashika .booking .small,
+html.ashika #last li,
+html.ashika #last .small,
+html.ashika .aloft .tally,
+html.ashika .sunny .tally {
+  font-family: var(--ge); font-weight: 400; letter-spacing: 0;
+}
+html.ashika .over p:not(.label),
+html.ashika .panel .panel-words > p:not(.label),
+html.ashika .paper .words p:not(.count),
+html.ashika #paper-3 .roof-note p,
+html.ashika #paper-1 .gale-word p:not(.label),
+html.ashika .booking .done p { line-height: 1.55; }
+html.ashika .panel .gauge li span { font-weight: 500; }
+/* small Fraunces lines, under 24 px: Geist now */
+html.ashika .sunny .line,
+html.ashika #last .sky p { font-family: var(--ge); font-style: normal; font-weight: 400; line-height: 1.5; letter-spacing: 0; }
+html.ashika .paper .count { font-family: var(--ge); font-style: normal; font-weight: 400; }
+html.ashika .booking .fields input { font: 400 1.1rem var(--ge); }
+html.ashika .booking fieldset span,
+html.ashika .booking .fields label { font-family: var(--ge); font-weight: 500; }
+/* names of the gutter and the panel trackers, the paper's roof links: Geist 500 */
+html.ashika .panel .tracker-name,
+html.ashika .paper .tracker-name { font-family: var(--ge); font-weight: 500; }
+html.ashika #paper-3 .roofs a { font-family: var(--ge); font-weight: 500; font-size: clamp(0.95rem, 1.15vw, 1.35rem); letter-spacing: 0.02em; font-variation-settings: normal; }
+
+/* labels: Geist 500, capitals, +0.14em */
+html.ashika .chapter .numeral,
+html.ashika .aloft .layer,
+html.ashika .sunny .layer,
+html.ashika .over .label,
+html.ashika .panel .label,
+html.ashika .paper .label,
+html.ashika .booking .label,
+html.ashika #last h3,
+html.ashika .panel .tracker-kind,
+html.ashika .paper .tracker-kind,
+html.ashika .panel .gauge-number span,
+html.ashika #paper-3 .roof-note small,
+html.ashika #paper-3 .deed dt,
+html.ashika .say .card figcaption {
+  font-family: var(--ge); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+/* buttons and links: Geist 500, +0.02em, no capitals */
+html.ashika .panel .cta,
+html.ashika .paper .cta,
+html.ashika .sunny .cta,
+html.ashika #last .cta,
+html.ashika .booking button.go,
+html.ashika .over .go,
+html.ashika .booking .send a,
+html.ashika #bar .bar-go {
+  font-family: var(--ge); font-weight: 500; letter-spacing: 0.02em; text-transform: none;
+}
+
+/* the header: the name under 24 px, so Geist, written as a label */
+html.ashika #bar .bar-name {
+  font-family: var(--ge); font-weight: 500; font-size: clamp(0.85rem, 1.05vw, 1.15rem); letter-spacing: 0.14em; font-variation-settings: normal;
+}
+html.ashika #bar .bar-name small { font-family: var(--ge); font-weight: 400; font-size: 0.82em; letter-spacing: 0; text-transform: none; }
+html.ashika #bar .bar-side { font-weight: 400; }
+
+/* ---------- the cover's menu: navigation is a label (capitals, Geist 500, +0.14em); the god's name is small text.
+   At the window's edge the line is scaled less (main.js reads the class), so the label stays about 12 px. */
+html.ashika #type-cover .menu .title {
+  font-family: var(--ge); font-weight: 500; font-size: 0.9cqw; line-height: 1.3; letter-spacing: 0.14em; text-transform: uppercase;
+  font-variation-settings: normal;
+}
+html.ashika #type-cover .menu small {
+  margin-top: 0.3cqw; font-family: var(--ge); font-weight: 400; font-size: 0.85cqw; letter-spacing: 0; text-transform: none; opacity: 0.65;
+}
+html.ashika #type-cover .menu.aside .title { font-weight: 700; }
+/* the house: its trade line is a label (Geist 500, capitals, +0.14em), and the gods' names beside the
+   chapters are small Geist, upright (Geist has no italic of its own, and the base sets them in italic serif) */
+html.ashika #type-cover .trade { font-family: var(--ge); font-weight: 500; letter-spacing: 0.14em; }
+html.ashika #type-cover .menu small { font-style: normal; }
+html.ashika #type-cover .house .does { font-size: 1.12cqw; line-height: 1.45; } /* (smaller in the house, so Zeus's fingertips stay clear of it) */
+
+/* one step away from the guide, for reading: text that lies straight on a painting (Poseidon's rain, Helios's
+   sunset, the finale's night) is Geist 500, not 400; at 400 it broke up over the water and the light. */
+html.ashika .over p:not(.label),
+html.ashika .sunny .line,
+html.ashika #last .sky p { font-weight: 500; }
+
+/* the light Fraunces is wider than the heavy one, so some headings left one word alone on their last line
+   ("first." over Poseidon, "climb." on the booking card): their lines are balanced */
+html.ashika .over h3,
+html.ashika .panel h3,
+html.ashika .paper h3,
+html.ashika .paper .statement,
+html.ashika .booking h2,
+html.ashika #paper-1 .gale-word h3,
+html.ashika #last h2 { text-wrap: balance; }
+/* (the booking card on the page carries an id rule in scale.css that is stronger than `.booking h2`) */
+html.ashika #book-here h2 { font-family: var(--fr); font-weight: 380; letter-spacing: -0.025em; text-wrap: balance; }

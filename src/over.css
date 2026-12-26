@@ -1,0 +1,103 @@
+/* Content over the painting itself, with no paper page under it: a heading, a few lines and a small link scroll straight over the live
+   painting, then a wide coloured panel rises over it carrying a moving demo, and the next painting comes up
+   from under the panel's foot. It is chapter II: Poseidon keeps pouring behind the words, and the panel
+   carries the rain gauge, with water rising inside it as the gallons count up (paper.js).
+   Sizes are in vw / vh: laid out to the window, not to the 16:9 stage. */
+
+/* ---- the words over the painting: in the empty sky under the gutter, between his arm and the downspout,
+   where the chapter's sentence stood a moment before */
+#scroll .over {
+  position: relative; z-index: 3;
+  padding: 26vh 21vw 34vh 45vw;
+  color: #fbf3df;
+  font-family: "Inter Tight Variable", sans-serif;
+}
+.over .label { margin: 0 0 1.8vh; font-weight: 700; font-size: clamp(0.7rem, 0.78vw, 0.9rem); letter-spacing: 0.3em; text-transform: uppercase; color: #ffc89a; }
+.over h3 {
+  margin: 0; max-width: 15em;
+  font-family: "Fraunces Variable", serif; font-weight: 700; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-size: clamp(1.8rem, 2.9vw, 3.4rem); line-height: 1.04; letter-spacing: -0.02em;
+}
+.over p:not(.label) { margin: 2.2vh 0 0; max-width: 25em; font-size: clamp(1.05rem, 1.32vw, 1.5rem); line-height: 1.45; font-weight: 600; } /* (larger and heavier: there is nothing behind it now) */
+/* a small link under the words */
+.over .go {
+  display: inline-flex; align-items: center; gap: 0.6em; margin-top: 1.2vh; padding: 0.55em 1.1em; border-radius: 999px;
+  background: rgba(241, 232, 210, 0.94); color: #10262e; text-decoration: none; text-shadow: none;
+  font-weight: 600; font-size: clamp(0.78rem, 0.85vw, 0.95rem);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+@media (hover: hover) and (pointer: fine) { .over .go:hover { background: #ff7a1f; transform: translateY(-1px); } }
+
+/* ---- the panel: from just right of the menu's column to the window's right edge, the deep colour of the sea
+   under the storm, with a faint engraved hatching so it belongs to the drawn world */
+#scroll .panel {
+  --cream: #f1e8d2; --soft: rgba(241, 232, 210, 0.7); --faint: rgba(241, 232, 210, 0.14); --orange: #ff7a1f;
+  position: relative; z-index: 3;
+  margin-left: 17vw; border-radius: var(--corner) 0 0 var(--corner); /* it runs off the window's right edge: only its own two corners are rounded */
+  color: var(--cream);
+  background:
+    radial-gradient(90vw 70vh at 80% 0%, rgba(70, 130, 140, 0.28), transparent 65%),
+    repeating-linear-gradient(112deg, rgba(200, 230, 235, 0.035) 0 1px, transparent 1px 6px),
+    #0d2a33;
+  box-shadow: 0 -2vw 6vw -2vw rgba(0, 0, 0, 0.55);
+  font-family: "Inter Tight Variable", sans-serif;
+}
+.panel .panel-in {
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 5vw; align-items: center;
+  min-height: 100vh; padding: 14vh 6vw 8vh 5vw; box-sizing: border-box;
+}
+.panel .label { margin: 0 0 1.8vh; font-weight: 600; font-size: clamp(0.7rem, 0.78vw, 0.9rem); letter-spacing: 0.3em; text-transform: uppercase; color: #ffc89a; }
+.panel h3 {
+  margin: 0;
+  font-family: "Fraunces Variable", serif; font-weight: 700; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-size: clamp(1.9rem, 3.3vw, 3.8rem); line-height: 1.03; letter-spacing: -0.02em;
+}
+.panel .panel-words > p:not(.label) { margin: 2.2vh 0 0; max-width: 27em; font-size: clamp(0.98rem, 1.15vw, 1.3rem); line-height: 1.5; color: var(--soft); }
+.panel .also { margin: 5vh 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3vw; }
+.panel .also li { padding: 1.1vw 0; border-top: 1px solid var(--faint); font-weight: 500; font-size: clamp(0.9rem, 1.05vw, 1.15rem); }
+.panel .cta {
+  display: inline-block; margin-top: 3vh; padding: 1.05em 2.1em; border-radius: 999px;
+  background: var(--orange); color: #1d1a16; text-decoration: none;
+  font-weight: 700; font-size: clamp(0.85rem, 1vw, 1.1rem); letter-spacing: 0.16em; text-transform: uppercase;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+@media (hover: hover) and (pointer: fine) { .panel .cta:hover { transform: translateY(-2px); background: #ff8c3a; } }
+/* one line of caption along the panel's foot */
+.panel .panel-foot { margin: 0; padding: 0 6vw 5vh 5vw; max-width: 60em; font-size: clamp(0.85rem, 0.95vw, 1.05rem); line-height: 1.5; color: var(--soft); }
+
+/* ---- the rain gauge, large: its gallons count up as the page scrolls (paper.js) and the water rises inside
+   the card with them, its surface rocking; then the two rows say where the water goes */
+.panel .gauge {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 2.6vw 2.8vw 2.2vw; border-radius: var(--corner);
+  background: #122f39; box-shadow: 0 0 0 1px var(--faint), 0 3vw 5vw -2.5vw rgba(0, 0, 0, 0.6);
+}
+.panel .gauge .water { position: absolute; inset: 0; z-index: -1; transform: translateY(100%); will-change: transform; }
+.panel .gauge .water::before { /* the body of the water */
+  content: ""; position: absolute; inset: 1.4vw 0 0;
+  background: linear-gradient(180deg, rgba(92, 170, 190, 0.42), rgba(40, 110, 130, 0.5));
+}
+.panel .gauge .water i { /* its surface: a strip of waves sliding sideways */
+  position: absolute; left: 0; top: 0; width: 200%; height: 1.45vw;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q25 0 50 10 T100 10 T150 10 T200 10 V20 H0Z' fill='rgba(92,170,190,0.42)'/%3E%3Cpath d='M0 10 Q25 0 50 10 T100 10 T150 10 T200 10' fill='none' stroke='rgba(230,245,245,0.7)' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x 0 0 / 50% 100%;
+  animation: gauge-waves 3.2s linear infinite;
+}
+@keyframes gauge-waves { to { transform: translateX(-50%); } }
+.panel .tracker-top { display: flex; justify-content: space-between; align-items: baseline; }
+.panel .tracker-name { font-weight: 700; font-size: clamp(1.05rem, 1.5vw, 1.6rem); }
+.panel .tracker-kind { font-weight: 600; font-size: clamp(0.7rem, 0.8vw, 0.9rem); letter-spacing: 0.2em; text-transform: uppercase; color: #ffb27a; }
+.panel .gauge-number { display: flex; align-items: baseline; gap: 0.8vw; margin: 2.4vw 0 0; }
+.panel .gauge-number b { font-family: "Fraunces Variable", serif; font-weight: 700; font-variation-settings: "opsz" 144; font-size: clamp(3.4rem, 8.6vw, 9.5rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.panel .gauge-number span { font-weight: 600; font-size: clamp(0.8rem, 1vw, 1.1rem); letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
+.panel .tracker-bar { height: 0.35vw; min-height: 4px; margin: 1.8vw 0 0.8vw; border-radius: 99px; background: rgba(241, 232, 210, 0.12); overflow: hidden; }
+.panel .tracker-bar i { display: block; height: 100%; background: var(--orange); border-radius: 99px; transform: scaleX(0); transform-origin: left center; will-change: transform; }
+.panel .gauge ol { margin: 0; padding: 0; list-style: none; }
+.panel .gauge li { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 1.1vw; padding: 1.15vw 0; border-top: 1px solid var(--faint); font-size: clamp(0.95rem, 1.2vw, 1.3rem); opacity: 0; transform: translateY(0.8vw); transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.panel .gauge li:first-child { border-top: 0; }
+.panel .gauge li b { width: 1.5vw; height: 1.5vw; min-width: 18px; min-height: 18px; border-radius: 50%; }
+.panel .gauge li.good b { background: var(--orange); }
+.panel .gauge li.bad b { box-shadow: inset 0 0 0 2px rgba(241, 232, 210, 0.35); }
+.panel .gauge li span { font-weight: 600; }
+.panel .gauge li em { font-style: normal; text-align: right; color: var(--soft); }
+.panel .gauge li.bad, .panel .gauge li.bad em { color: rgba(241, 232, 210, 0.5); }
+.panel .gauge li.shown { opacity: 1; transform: none; }

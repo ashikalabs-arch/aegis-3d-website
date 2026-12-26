@@ -1,0 +1,59 @@
+/* Chapter III's paper page: the house whose roof changes (src/reroof.js), then the sealed warranty. */
+#scroll #paper-3 { padding: 0 0 18vh; }
+#paper-3 .pick { position: relative; height: 420vh; } /* 320vh of scrolling past the house, held in the window */
+#paper-3 .pick-in { position: sticky; top: 0; height: 100vh; overflow: clip; }
+#paper-3 .pick header { position: absolute; left: 17vw; top: 11vh; right: 5vw; z-index: 2; }
+#paper-3 .house { position: absolute; right: 0.5vw; bottom: 0.5vh; width: min(73vw, 126vh); aspect-ratio: 1800 / 1012; }
+#paper-3 .house img, #paper-3 .house canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+#paper-3 .choice { position: absolute; left: 17vw; bottom: 9vh; width: 15.5vw; z-index: 2; }
+#paper-3 .roofs { margin: 0; padding: 0; list-style: none; }
+#paper-3 .roofs a { display: block; padding: 0.55vw 0; color: var(--ink); text-decoration: none; opacity: 0.38; font-family: "Fraunces Variable", serif; font-weight: 600; font-variation-settings: "opsz" 72; font-size: clamp(1rem, 1.55vw, 1.8rem); line-height: 1.15; letter-spacing: -0.012em; transition: opacity 0.3s ease, color 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); transform-origin: left center; }
+@media (hover: hover) and (pointer: fine) { #paper-3 .roofs a:hover { opacity: 0.75; } }
+#paper-3 .roofs a.on { opacity: 1; transform: translateX(1.1vw); }
+#paper-3 .roofs a::before { content: ""; position: absolute; left: -1.1vw; top: 50%; width: 0.55vw; height: 0.55vw; border-radius: 50%; background: #ff7a1f; transform: translateY(-50%) scale(0); transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+#paper-3 .roofs li { position: relative; }
+#paper-3 .roofs a.on::before { transform: translateY(-50%) scale(1); }
+#paper-3 .notes { display: grid; margin-top: 2.4vh; padding-top: 2.4vh; border-top: 1px solid var(--faint); }
+#paper-3 .roof-note { grid-area: 1 / 1; opacity: 0; transform: translateY(1.4vh); transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+#paper-3 .roof-note.on { opacity: 1; transform: none; }
+#paper-3 .roof-note b { display: block; font-family: "Fraunces Variable", serif; font-weight: 800; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; font-size: clamp(2.6rem, 5vw, 5.8rem); line-height: 0.95; letter-spacing: -0.035em; color: var(--orange); font-variant-numeric: lining-nums; }
+#paper-3 .roof-note small { display: block; margin-top: 0.5vh; font-weight: 600; font-size: clamp(0.7rem, 0.8vw, 0.95rem); letter-spacing: 0.2em; text-transform: uppercase; color: #8a6532; }
+#paper-3 .roof-note p { margin: 1.4vh 0 0; font-size: clamp(0.95rem, 1.15vw, 1.3rem); line-height: 1.42; color: var(--soft); }
+
+/* the warranty: a sheet of engraver's lines (drawn in index.html by src/deed.js), sealed in wax */
+/* an empty stretch first: the seal is tossed up through it before the sheet has come into the window (seal.js) */
+#paper-3 { overflow-x: clip; }
+#paper-3 .deed-place { position: relative; display: grid; place-items: center; padding: 78vh 5vw 34vh 17vw; }
+/* the giant year between the house and the sheet: "20" stands, the last two figures roll like a counter's (years.js) */
+#paper-3 .years { position: absolute; left: 20.5vw; top: 0; display: flex; visibility: hidden; pointer-events: none; will-change: transform; color: var(--ink); font-family: "Fraunces Variable", serif; font-weight: 800; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; font-feature-settings: "lnum", "tnum"; font-size: min(27vw, 52vh); line-height: 0.82; letter-spacing: 0; }
+#paper-3 .years span { display: block; width: 0.62em; height: 0.82em; text-align: center; }
+#paper-3 .years .reel { overflow: clip; -webkit-mask-image: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent); }
+#paper-3 .years i { display: block; font-style: normal; will-change: transform; }
+#paper-3 .years b { display: block; height: 0.82em; font-weight: inherit; }
+#paper-3 .deed { position: relative; container-type: inline-size; /* everything on the sheet is sized by the sheet (cqw), so it keeps its place in any window */ width: min(60vw, 106vh); aspect-ratio: 1.5; display: grid; place-content: center; justify-items: center; text-align: center; background: #fbf6ea; border-radius: var(--corner); transform: rotate(-1.2deg); box-shadow: 0 3vw 5vw -2.6vw rgba(40, 25, 5, 0.6), 0 0 0 1px var(--faint); }
+#paper-3 .deed svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#paper-3 .deed > :not(svg) { position: relative; }
+#paper-3 .deed .label { margin: 0 0 2.67cqw; }
+#paper-3 .deed h3 { font-size: 8.50cqw; line-height: 0.98; letter-spacing: -0.028em; }
+#paper-3 .deed p.promise { margin: 3.00cqw 0 0; max-width: 25em; font-family: "Fraunces Variable", serif; font-variation-settings: "opsz" 40; font-size: 2.50cqw; line-height: 1.38; color: var(--soft); }
+#paper-3 .deed dl { display: flex; gap: 5.67cqw; margin: 4.33cqw 0 0; }
+#paper-3 .deed dt { font-weight: 600; font-size: 1.17cqw; letter-spacing: 0.22em; text-transform: uppercase; color: #8a6532; }
+#paper-3 .deed dd { margin: 0.67cqw 0 0; font-family: "Fraunces Variable", serif; font-weight: 600; font-size: 2.50cqw; }
+/* the seal is a solid thing with a canvas of its own (src/seal.js moves it); its shadow lies on the sheet under it, and
+   the drawing's loose drips squeeze out from under it when it is struck */
+#paper-3 .deed .seal, #paper-3 .deed .seal-shadow { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; will-change: transform; }
+#paper-3 .deed .seal { z-index: 3; }
+#paper-3 .deed .seal-shadow { z-index: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(52, 22, 2, 1) 62%, rgba(52, 22, 2, 0.55) 82%, transparent); }
+#paper-3 .deed .drips { position: absolute; z-index: 1; width: 26cqw; right: -6.5cqw; bottom: -4.94cqw; opacity: 0; transform: rotate(-9deg) scale(0.72); }
+#paper-3 .deed.struck .drips { opacity: 1; transform: rotate(-9deg); transition: transform 0.45s cubic-bezier(0.1, 0.9, 0.2, 1), opacity 0.08s linear; }
+#paper-3 .deed.struck { animation: struck 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes struck { 0% { transform: rotate(-1.2deg); } 18% { transform: rotate(0.5deg) translateY(0.75vw) scale(0.988); } 50% { transform: rotate(-1.7deg) translateY(-0.2vw); } 100% { transform: rotate(-1.2deg); } }
+
+#paper-3 .last { padding: 4vh 7vw 0 17vw; }
+#paper-3 .last .also { margin-top: 0; }
+
+/* Chapter III's left column stands a little further in than the other papers': the ruler's tag for this
+   chapter, "Roof Replacement", is the longest of the four and touched the roofs' names and the list by the form */
+#paper-3 .pick header, #paper-3 .choice { left: 20.5vw; }
+#paper-3 .last { padding-left: 20.5vw; }

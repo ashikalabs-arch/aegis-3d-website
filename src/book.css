@@ -1,0 +1,53 @@
+/* The booking card (book.js): a slip of the warranty's paper. It lies at the foot of chapter III's paper page (#book-here),
+   and every other button of the page brings it up over everything (#book, a dialog). */
+#book { width: min(92vw, 46rem); max-height: 92vh; padding: 0; border: 0; overflow: visible; background: none; color: #1d1a16; font-family: "Inter Tight Variable", sans-serif; }
+#book::backdrop { background: rgba(6, 12, 24, 0.66); backdrop-filter: blur(3px); }
+#book[open] { animation: slip-in 0.55s cubic-bezier(0.2, 1.1, 0.35, 1); }
+#book[open]::backdrop { animation: dim 0.35s ease; }
+@keyframes slip-in { from { transform: translateY(60vh) rotate(5deg); } to { transform: none; } }
+@keyframes dim { from { opacity: 0; } }
+#book .slip { max-height: 92vh; overflow: auto; }
+.booking .slip { position: relative; box-sizing: border-box; border-radius: var(--corner); padding: 2.6rem 3rem 2.2rem; background: #fbf6ea; box-shadow: 0 0 0 1px #d9b48a inset, 0 0 0 7px #fbf6ea inset, 0 0 0 8px rgba(194, 120, 60, 0.55) inset, 0 2.4rem 4rem -1.2rem rgba(0, 0, 0, 0.65); }
+.booking .label { margin: 0; font-weight: 600; font-size: 0.74rem; letter-spacing: 0.3em; text-transform: uppercase; color: #a4551c; }
+.booking h2 { margin: 0.7rem 0 1.5rem; font-family: "Fraunces Variable", serif; font-weight: 800; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 0.98; letter-spacing: -0.028em; }
+.booking fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.4rem; padding: 0; border: 0; }
+.booking fieldset label { cursor: pointer; }
+.booking fieldset input { position: absolute; opacity: 0; }
+.booking fieldset span { display: block; padding: 0.55em 1.05em; border-radius: 999px; box-shadow: 0 0 0 1px rgba(29, 26, 22, 0.28) inset; font-weight: 600; font-size: 0.92rem; transition: background 0.2s ease, box-shadow 0.2s ease; }
+@media (hover: hover) and (pointer: fine) { .booking fieldset span:hover { box-shadow: 0 0 0 1px #1d1a16 inset; } }
+.booking fieldset input:checked + span { background: #1d1a16; color: #fbf3df; }
+.booking fieldset input:focus-visible + span { outline: 2px solid #ff7a1f; outline-offset: 2px; }
+.booking .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.6rem; }
+.booking .fields label { display: block; font-weight: 600; font-size: 0.8rem; color: #6a5a48; }
+.booking .fields label:last-child { grid-column: 1 / -1; }
+.booking .fields input { display: block; box-sizing: border-box; width: 100%; margin-top: 0.15rem; padding: 0.4rem 0; border: 0; border-bottom: 1.5px solid rgba(29, 26, 22, 0.35); border-radius: 0; background: none; color: #1d1a16; font: 500 1.15rem "Fraunces Variable", serif; outline: none; transition: border-color 0.2s ease; }
+.booking .fields input:focus { border-color: #ff7a1f; }
+.booking .send { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.8rem; }
+.booking button.go { padding: 1.05em 2em; border: 0; border-radius: 999px; background: #ff7a1f; color: #1d1a16; cursor: pointer; font: 700 0.9rem "Inter Tight Variable", sans-serif; letter-spacing: 0.14em; text-transform: uppercase; transition: background 0.25s ease, transform 0.25s ease; }
+@media (hover: hover) and (pointer: fine) { .booking button.go:hover { background: #ff8c3a; transform: translateY(-2px); } }
+.booking .send a { color: inherit; font-weight: 600; text-decoration-color: rgba(29, 26, 22, 0.35); text-underline-offset: 0.25em; }
+.booking .small { margin: 1.3rem 0 0; font-size: 0.8rem; color: #85735e; }
+.booking .shut { position: absolute; z-index: 2; top: 1rem; right: 1.1rem; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; background: none; color: #1d1a16; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .booking .shut:hover { background: rgba(29, 26, 22, 0.08); } }
+/* sent: the words change over and the seal comes down */
+.booking .done { display: none; }
+.booking.sent form { display: none; }
+.booking.sent .done { display: block; padding: 1rem 12rem 2rem 0; }
+.booking .done p { margin: 0; max-width: 24em; font-size: 1.1rem; line-height: 1.5; }
+.booking .wax { position: absolute; right: -1.2rem; bottom: -1.4rem; width: 12rem; visibility: hidden; pointer-events: none; filter: drop-shadow(0 0.5rem 0.5rem rgba(60, 25, 5, 0.4)); }
+.booking.sent .wax { visibility: visible; animation: stamp 0.5s 0.12s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
+@keyframes stamp { 0% { transform: translateY(-40vh) scale(2.2) rotate(-38deg); opacity: 0; } 25% { opacity: 1; } 72% { transform: scale(0.95) rotate(-8deg); } 100% { transform: none; } }
+.booking.sent .slip { animation: hit 0.35s 0.46s ease; }
+@keyframes hit { 30% { transform: translateY(5px) rotate(0.5deg); } }
+@media (max-width: 640px) { .booking .slip { padding: 2.2rem 1.5rem 1.6rem; } .booking .fields { grid-template-columns: 1fr; } .booking .send { flex-direction: column; align-items: flex-start; gap: 1rem; } .booking.sent .done { padding-right: 0; padding-bottom: 9rem; } }
+@media (prefers-reduced-motion: reduce) { #book[open], .booking.sent .wax, .booking.sent .slip { animation: none; } }
+
+/* on the page: at the right of the list of what is included, a little askew, like the warranty above it */
+#paper-3 .last { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr); gap: 5vw; align-items: center; }
+#paper-3 .last .also { grid-template-columns: 1fr; }
+#book-here { position: relative; transform: rotate(0.7deg); color: #1d1a16; font-family: "Inter Tight Variable", sans-serif; }
+#book-here .slip { padding: 2.7vw 3vw 2.2vw; }
+#book-here h2 { margin: 0.8vw 0 1.6vw; font-size: clamp(2rem, 3.3vw, 4rem); }
+.booking.sent#book-here .slip { display: grid; align-content: center; min-height: var(--tall, 0); }
+#book-here .small { margin-top: 1.4vw; }
+@media (max-width: 900px) { #paper-3 .last { grid-template-columns: 1fr; padding-left: 7vw; } }

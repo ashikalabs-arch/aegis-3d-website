@@ -1,0 +1,149 @@
+/* The site's one type scale.
+   Before this the page had about fifteen headline sizes, ten body sizes, small capital labels in five colours and
+   four tracking widths, and buttons in four sizes. Now:
+     statement   5.6vw  Fraunces 800   the big sentences on the paper pages and the finale
+     sentence    4.4vw  Fraunces 800   the second rank of big sentences (Helios's chapter, the gale's other pages)
+     heading     3.3vw  Fraunces 800   the headings on the paper and on the dark panels
+     body        1.25vw Inter Tight 500, line 1.5
+     list        1.25vw Inter Tight 500, as the body
+     small       0.9vw  Inter Tight 500   captions, notes under a panel
+     label       0.82vw Inter Tight 700, capitals, +0.26em; brown on the paper, peach on the dark panels
+     big label   1vw    Inter Tight 700, capitals, +0.32em; the chapter numerals and the layer names over paintings
+     button      0.95vw Inter Tight 700, capitals, +0.14em; every button, the header's too
+   Left as they are, on purpose: the giant words (chapter titles, the years, the gauge's number, the temple's words),
+   which are set by eye to their paintings; the sentences that sit on a painting (`.say`), whose sizes fit their
+   painting, only made heavier; the warranty deed, which scales as one object.
+   Every rule repeats the original selector under `body`, so it always wins over the files it corrects; the ?ashika
+   version (ashika-type.css, under html.ashika) still wins over this. */
+:root {
+  --t-statement: clamp(2.6rem, 5.6vw, 6.6rem);
+  --t-sentence: clamp(2.1rem, 4.4vw, 5.2rem);
+  --t-heading: clamp(1.9rem, 3.3vw, 3.9rem);
+  --t-body: clamp(1rem, 1.25vw, 1.4rem);
+  --t-list: clamp(1rem, 1.25vw, 1.4rem); /* the same as the body: lists are read like it (a smaller list looked thinner) */
+  --t-small: clamp(0.82rem, 0.9vw, 1rem);
+  --t-label: clamp(0.72rem, 0.82vw, 0.95rem);
+  --t-label-big: clamp(0.8rem, 1vw, 1.15rem);
+  --t-button: clamp(0.8rem, 0.95vw, 1.05rem);
+  --label-on-paper: #8a6532;
+  --label-on-dark: #ffc89a;
+}
+
+/* ---------- statement */
+body .paper .statement,
+body #paper-1 .gale-word:first-child h3,
+body #last h2 {
+  font-size: var(--t-statement); font-weight: 800; letter-spacing: -0.028em;
+}
+/* ---------- sentence */
+body .sunny .sentence,
+body .sunny h3,
+body #paper-1 .gale-word h3 {
+  font-weight: 800; letter-spacing: -0.028em;
+}
+body .sunny h3,
+body #paper-1 .gale-word:not(:first-child) h3 { font-size: var(--t-sentence); }
+/* (Helios's own sentence keeps its size, set to his painting; it was 560, now as heavy as the rest) */
+/* ---------- heading */
+body .paper h3,
+body .panel h3,
+body .over h3,
+body #book-here h2 {
+  font-size: var(--t-heading); font-weight: 800; letter-spacing: -0.02em;
+}
+
+/* ---------- the sentences on the paintings and the lines under the temple's words: their sizes stay, heavier */
+body .say .sentence { font-weight: 600; }
+body .say .cap { font-weight: 500; }
+body .aloft .line { font-weight: 640; }
+body .sunny .line { font-weight: 500; }
+body #type-cover .does { font-weight: 420; }
+body #last .sky p { font-weight: 500; }
+body .paper .count { font-weight: 560; }
+body #paper-3 .roofs a { font-weight: 700; }
+
+/* ---------- body, lists, small */
+body .paper .words p:not(.count),
+body #paper-1 .gale-word p:not(.label),
+body .panel .panel-words > p:not(.label),
+body #paper-3 .roof-note p,
+body .booking .done p {
+  font-size: var(--t-body); font-weight: 500; line-height: 1.5;
+}
+body .panel .also li,
+body .paper .also li,
+body .paper .tracker li,
+body .panel .gauge li {
+  font-size: var(--t-list); font-weight: 500;
+}
+body .paper .picture.coming figcaption,
+body .panel .panel-foot,
+body .booking .small,
+body #last .small {
+  font-size: var(--t-small); font-weight: 500;
+}
+body .over p:not(.label) { font-weight: 600; } /* (on the painting: its size stays, it was enlarged for reading there) */
+body .booking .fields input { font-weight: 600; }
+body #last li { font-weight: 600; }
+
+/* ---------- labels: one style, two colours */
+body .paper .label,
+body .over .label,
+body .panel .label,
+body .booking .label,
+body .panel .tracker-kind,
+body .paper .tracker-kind,
+body .panel .gauge-number span,
+body #paper-3 .roof-note small,
+body .say .card figcaption,
+body #last h3 {
+  font-family: "Inter Tight Variable", sans-serif; font-size: var(--t-label); font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase;
+}
+body .paper .label,
+body .booking .label,
+body .paper .tracker-kind,
+body #paper-3 .roof-note small { color: var(--label-on-paper); }
+body .over .label,
+body .panel .label,
+body .panel .tracker-kind,
+body .panel .gauge-number span,
+body #last h3 { color: var(--label-on-dark); }
+/* the big labels over the paintings keep the colour of the words they stand over */
+body .chapter .numeral,
+body .aloft .layer,
+body .sunny .layer {
+  font-family: "Inter Tight Variable", sans-serif; font-size: var(--t-label-big); font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase;
+}
+
+/* ---------- buttons: one style */
+body .panel .cta,
+body .paper .cta,
+body .sunny .cta,
+body #last .cta,
+body .booking button.go,
+body .over .go,
+body #bar .bar-go {
+  font-family: "Inter Tight Variable", sans-serif; font-size: var(--t-button); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+/* their colours: ink on the paper and
+   on the booking cards, cream on the paintings and the dark panels, as the header's button already was; orange only
+   under the mouse, so the orange stays the site's one loud colour, kept for its accents (the ruler, the tags, the counts) */
+body .paper .cta,
+body .booking button.go { background: #14233d; color: #f6eedb; }
+body .panel .cta,
+body .sunny .cta,
+body #last .cta { background: #f1e8d2; color: #14233d; }
+body .paper .cta, body .booking button.go, body .panel .cta, body .sunny .cta, body #last .cta { transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease; }
+@media (hover: hover) and (pointer: fine) { body .paper .cta:hover, body .booking button.go:hover, body .panel .cta:hover, body .sunny .cta:hover, body #last .cta:hover { background: #ff7a1f; color: #1d1a16; } }
+
+/* ---------- the header: the company's name over its trade, stacked (the trade sat beside the name, where Zeus's bolt
+   covered half of it on the cover; there it is now left out) */
+body #bar .bar-name { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+body #bar .bar-name small {
+  margin: 0.4em 0 0 0.06em; font-family: "Inter Tight Variable", sans-serif; font-size: 0.46em; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.9; transition: opacity 0.4s ease;
+}
+/* on the cover Zeus's bolt is in that corner, and the cover's own words already say what the company does */
+body #bar.at-cover .bar-name small { opacity: 0; }
+body #bar .bar-side { font-weight: 600; }

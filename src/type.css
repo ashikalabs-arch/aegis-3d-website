@@ -1,0 +1,181 @@
+/* The site's type: a fat, elegant serif for the giant words, small spaced capitals for labels.
+   Two typefaces, both free:
+     Fraunces     the giant words (weight 800 at its display size: thick stems, hair-thin joins),
+                  and the sentences (light italic)
+     Inter Tight  the small labels: the menu and "Chapter I", in spaced capitals
+   The type floats in the air IN FRONT of everything: the world moves with the mouse
+   behind it, while the type holds still and drifts a hair the other way.
+   All sizes are in cqw (a hundredth of the stage's width), so the type scales with the picture. */
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/inter-tight/wght.css";
+
+#stage, #front { container-type: size; }
+/* only the menu takes the mouse; every other layer lets it through */
+#canvas, .type { pointer-events: none; }
+/* in the menu only the pictures and the words do: a line's empty box must not catch clicks once the line has travelled */
+#type-cover .menu .title, #type-cover .menu small { pointer-events: auto; }
+
+.type {
+  --cream: #f1e8d2;
+  --pale: #aab4cb;
+  --orange: #ff7a1f;        /* safety orange, the site's one loud colour: only under the mouse */
+  inset: 0; width: 100%; height: 100%;
+  color: var(--cream);
+}
+
+/* ---- the cover: the name, what the company does, then the menu of the page's sections.
+   One block from the big name down, aligned left, in the gap between Zeus's hand
+   and the house; its left edge stops short of the line of Zeus's fingertips (about 47.9%); no gold. */
+#type-cover { }
+/* the house. Its box is the
+   house's walls, from the eaves to the floor; cover.js sets it from HOUSE and draws the lines in the painting. Inside:
+   the name and the trade under the roof, an open gap where Zeus's fingers reach in, then the line and the chapters,
+   each with its god at the right, standing on the floor. */
+#type-cover .house { position: absolute; left: 43.8%; top: 32.6%; width: 25.1%; height: 42.4%; }
+#type-cover .head { position: absolute; left: 3cqw; top: 1.25cqw; } /* (in from the wall far enough for Zeus's fingertips to stay clear of the words) */
+#type-cover .name {
+  margin: 0 0 0 -0.04em; /* the A's own side bearing: lines its stem up with the lines below */
+  font-family: "Fraunces Variable", serif; font-weight: 800;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-size: 3.3cqw; line-height: 0.92; letter-spacing: 0.06em;
+}
+#type-cover .trade { margin: 0.66cqw 0 0; font: 700 0.73cqw "Inter Tight Variable", sans-serif; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.85; }
+#type-cover .foot { position: absolute; left: 3cqw; right: 1.72cqw; bottom: 1.3cqw; transition: opacity 0.9s ease; }
+#type-cover:not(.standing) .foot { opacity: 0; } /* it comes in as the walls come down (main.js adds .standing) */
+#type-cover .does {
+  margin: 0 0 0.95cqw;
+  font-family: "Fraunces Variable", serif; font-style: italic; font-weight: 420;
+  font-variation-settings: "opsz" 36;
+  font-size: 1.26cqw; line-height: 1.18;
+}
+#type-cover .menu { display: flex; flex-direction: column; align-items: stretch; gap: 0.2cqw; }
+#type-cover .menu a {
+  transform-origin: 0 0; will-change: transform; /* on the first scroll each line travels to the window's left edge and stays (main.js) */
+  display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 1cqw;
+  color: var(--cream); text-decoration: none; white-space: nowrap;
+  transition: color 0.3s ease, opacity 0.4s ease;
+}
+#type-cover .menu .title {
+  display: block; justify-self: start; font-family: "Fraunces Variable", serif; font-weight: 700; font-variation-settings: "opsz" 72;
+  font-size: 1.46cqw; line-height: 1.02; letter-spacing: -0.01em;
+}
+#type-cover .menu small { font: italic 400 1cqw "Fraunces Variable", serif; opacity: 0.75; text-align: right; }
+@media (hover: hover) and (pointer: fine) { #type-cover .menu a:hover { color: var(--orange); } }
+/* at the window's edge the chapter the page is in stays bright and the others dim (orange was tried for it and
+   vanished against scene I's orange dawn) */
+#type-cover .menu.aside a { opacity: 0.68; }
+#type-cover .menu.aside a.here { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { #type-cover .menu.aside a:hover { opacity: 1; } }
+/* At the side each name sits on its chapter's mark on the ruler (below). Once chapter I has begun, only the chapter the page is in shows its
+   name; the others show when the mouse is on the ruler or on the names (main.js adds .peek). */
+#type-cover .menu .title { transition: opacity 0.35s ease, transform 0.35s ease, background-color 0.3s ease; }
+#type-cover .menu.aside a { opacity: 1; } /* bold and whole at the side */
+/* all four stay on their marks after landing, a table of contents on the fresh ruler, until chapter I begins (.settled) */
+#type-cover .menu.aside.settled .title { opacity: 0; transform: translateX(-0.6cqw); }
+#type-cover .menu.aside a.here .title, #type-cover .menu.aside:is(:focus-within, .peek) .title { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) { #type-cover .menu.aside:hover .title { opacity: 1; transform: none; } }
+/* On the ruler each name is a small solid tag, so it reads on any painting with no shadow: the chapter the page is in on an orange tag, the others, when they
+   show, on cream; the words always in dark ink and heavy, as on the site's orange buttons. */
+#type-cover .menu.aside .title {
+  font-weight: 800; color: #1d1a16; background: #fbf3df; padding: 0.22em 0.62em 0.26em; border-radius: 999px;
+  transition: opacity 0.35s ease, transform 0.35s ease, background-color 0.3s ease;
+}
+#type-cover .menu.aside a.here .title { background: #f26a12; }
+@media (hover: hover) and (pointer: fine) { #type-cover .menu.aside a:hover .title { background: #f26a12; } }
+
+/* ---- the ruler: a measuring rule down the window's left side, from under the header to near the foot. The four
+   chapters take four equal parts of it, whatever their length down the page; each part has its long mark at the top
+   (where its name lands), a middle mark at its half and small marks between. Above the pointer the marks are lit,
+   below it they are dim. Bold everywhere:
+   over the paintings the marks are orange with a dark edge round them, on the paper pages dark ink; where the paper's edge crosses the rule the colour changes at that line (main.js keeps --a1..--b3, the
+   paper's top and foot in the rule's own pixels). It draws itself down from the top as the menu lands. */
+#ruler {
+  position: fixed; z-index: 4; left: 0; top: 0; width: 0; height: 0; pointer-events: none;
+  --tick: #f26a12; --ink: #1d1a16; --edge: rgba(14, 20, 30, 0.78); --a1: -9px; --b1: -9px; --a3: -9px; --b3: -9px;
+  transition: opacity 0.5s ease;
+}
+#ruler .ruler-draw { position: absolute; width: 52px; clip-path: inset(0% 0% 100% 0%); pointer-events: auto; cursor: pointer; }
+#ruler .ruler-ticks, #ruler .ruler-ticks span, #ruler .ruler-ticks i { position: absolute; inset: 0; }
+/* each mark has a dark edge round it over the paintings, so it reads on the dark night, the pale dawn and the gold
+   sky alike; on the paper, where the marks are ink, the edge is not drawn */
+#ruler .ruler-ticks .mark {
+  -webkit-mask: var(--marks) 0 0 / 100% 100% no-repeat; mask: var(--marks) 0 0 / 100% 100% no-repeat;
+  /* (the first and last colours are pinned at 0 and 100% too: WebKit leaves the part before a gradient's first stop unpainted) */
+  background: linear-gradient(180deg, var(--tick) 0px, var(--tick) var(--a1), var(--ink) var(--a1), var(--ink) var(--b1), var(--tick) var(--b1),
+    var(--tick) var(--a3), var(--ink) var(--a3), var(--ink) var(--b3), var(--tick) var(--b3), var(--tick) 100%);
+}
+#ruler .ruler-ticks .edge {
+  -webkit-mask: var(--edges) 0 0 / 100% 100% no-repeat; mask: var(--edges) 0 0 / 100% 100% no-repeat;
+  background: linear-gradient(180deg, var(--edge) 0px, var(--edge) var(--a1), transparent var(--a1), transparent var(--b1), var(--edge) var(--b1),
+    var(--edge) var(--a3), transparent var(--a3), transparent var(--b3), var(--edge) var(--b3), var(--edge) 100%);
+}
+#ruler .ruler-ticks .dim { opacity: 0.5; }
+/* the pointer: longer and thicker than any mark, cream with a dark edge over the paintings (the marks there are
+   orange), orange on the paper (main.js adds .on-paper where it stands on a paper page) */
+#ruler .ruler-needle { position: absolute; left: 0; top: 0; width: 42px; height: 5px; margin-top: -2.5px; border-radius: 1px; background: #fbf3df; outline: 1.5px solid rgba(14, 20, 30, 0.78); will-change: transform; }
+#ruler .ruler-needle.on-paper { background: #f26a12; outline-color: rgba(29, 26, 22, 0.9); }
+#ruler.gone { opacity: 0; }
+#ruler.gone .ruler-draw { pointer-events: none; }
+
+/* ---- a chapter's type over its painting (scene I, scene II...): the chapter and its title, centred. The title comes up from under the frame in the
+   middle of the change, over both scenes, and keeps travelling with the scroll until it has left by the top;
+   the sentence then comes in at the foot of the window.
+   --crop-y is how much of the stage the window cuts off at top and bottom (the stage is 16:9, the window often
+   wider), so the foot is measured from the window's own edge. */
+.chapter { }
+.chapter .block { position: absolute; left: 0; right: 0; bottom: calc(var(--crop-y, 0px) + 7vh); text-align: center; }
+.chapter .title { will-change: transform; }
+.chapter .numeral {
+  margin: 0;
+  font-family: "Inter Tight Variable", sans-serif; font-weight: 600;
+  font-size: 1.02cqw; letter-spacing: 0.34em; text-transform: uppercase;
+}
+.chapter h2 {
+  margin: 0.6cqw 0 0; white-space: nowrap;
+  font-family: "Fraunces Variable", serif; font-weight: 800;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-size: 10.6cqw; line-height: 0.95; letter-spacing: -0.02em;
+}
+
+
+/* the titles pass beside the gods, never over a face: at the left of Aeolus, at the right of Poseidon */
+#type-storm .block { left: 0; right: 33%; }
+#type-storm h2 { font-size: 10.2cqw; }
+#type-leaks .block { left: 40%; right: 1%; }
+#type-leaks h2 { font-size: 8.7cqw; }
+
+/* ---- the header: across the top of the window over the whole page, with no background of its own.
+   The company's name on the
+   left, a phone number and one button on the right. Sized to the window, not the stage. It turns to dark ink
+   when the paper page is under it (main.js adds .on-paper). */
+#bar {
+  position: fixed; z-index: 5; left: 0; right: 0; top: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25vw 1.6vw; pointer-events: none;
+  color: #f1e8d2;
+  opacity: 0; transition: opacity 0.8s ease, color 0.3s ease, transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#bar.ready { opacity: 1; }
+#bar.away { transform: translateY(-110%); } /* while the page scrolls down it steps out of the content's way (main.js) */
+#bar a { pointer-events: auto; color: inherit; text-decoration: none; }
+#bar .bar-name { font-family: "Fraunces Variable", serif; font-weight: 800; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; font-size: clamp(1rem, 1.45vw, 1.6rem); letter-spacing: 0.08em; }
+#bar .bar-name small { margin-left: 0.8em; font-family: "Inter Tight Variable", sans-serif; font-weight: 500; font-size: 0.62em; letter-spacing: 0.02em; opacity: 0.75; }
+#bar .bar-side { display: flex; align-items: center; gap: 1.7vw; font-family: "Inter Tight Variable", sans-serif; font-weight: 500; font-size: clamp(0.8rem, 1vw, 1.05rem); }
+#bar .bar-go { padding: 0.72em 1.35em; border-radius: 999px; background: #f1e8d2; color: #1d1a16; font-weight: 600; text-shadow: none; transition: background 0.3s ease, color 0.3s ease, transform 0.25s ease; }
+@media (hover: hover) and (pointer: fine) { #bar .bar-go:hover { transform: translateY(-1px); background: #ff7a1f; } }
+#bar.on-paper { color: #1d1a16; text-shadow: none; }
+#bar.on-paper .bar-go { background: #1d1a16; color: #f1e8d2; }
+@media (hover: hover) and (pointer: fine) { #bar.on-paper .bar-go:hover { background: #ff7a1f; color: #1d1a16; } }
+
+/* chapter III is the one scene in full daylight: its title is printed in ink, with a breath of light round it */
+.chapter.ink { color: #14233d; }
+.chapter.ink .numeral, .chapter.ink h2 { color: inherit; }
+
+#shade { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(var(--cut, 200vh) - 14vh), transparent var(--cut, 200vh)); mask-image: linear-gradient(180deg, #000 calc(var(--cut, 200vh) - 14vh), transparent var(--cut, 200vh));
+  background: linear-gradient(90deg, rgba(9, 20, 38, 0.52), rgba(9, 20, 38, 0.24) 11vw, transparent 20vw), linear-gradient(180deg, rgba(9, 20, 38, 0.38), transparent 12vh); }
+
+#shade { display: none; }
+/* in the temple's daylight the menu at the edge is dark ink too (main.js adds .in-temple) */
+#type-cover .menu.in-temple a:not(.on-paper) { color: #14233d; }

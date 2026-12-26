@@ -1,0 +1,30 @@
+/* The last screen's words (finale.js moves them): the headline, which rises from behind the ridge into the sky, and the
+   footer, printed on the roof's shingles and lit by the bolt. The layer is the stage's size; --ridge is the ridge's height
+   on it and --crop-y what the window cuts off the stage at the top and the bottom, --crop-x at the sides. */
+#last { position: fixed; left: 50%; top: 50%; z-index: 4; container-type: size; overflow: hidden; visibility: hidden; pointer-events: none; color: #fbf3df; }
+#last.on { visibility: visible; }
+#last a { color: inherit; text-decoration: none; pointer-events: auto; }
+#last .up { position: absolute; left: 0; right: 0; top: 0; height: var(--ridge); overflow: hidden; }
+#last .sky { position: absolute; left: 56cqw; right: 2cqw; top: 0; height: 100%; padding-top: calc(var(--crop-y, 0px) + 6.7cqw); box-sizing: border-box; will-change: transform; }
+#last h2 { margin: 0; font-family: "Fraunces Variable", serif; font-weight: 800; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; font-size: 6cqw; line-height: 0.94; letter-spacing: -0.03em; }
+#last .sky p { margin: 1.3cqw 0 0; font-family: "Fraunces Variable", serif; font-style: italic; font-variation-settings: "opsz" 40; font-size: 1.5cqw; line-height: 1.35; }
+#last .cta { display: inline-block; margin-top: 1.6cqw; padding: 1.05em 2.1em; border-radius: 999px; background: #ff7a1f; color: #1d1a16; font-family: "Inter Tight Variable", sans-serif; font-weight: 700; font-size: max(0.75rem, 0.95cqw); letter-spacing: 0.14em; text-transform: uppercase; transition: transform 0.25s ease, background 0.25s ease; }
+@media (hover: hover) and (pointer: fine) { #last .cta:hover { transform: translateY(-2px); background: #ff8c3a; } }
+#last .man { position: absolute; display: block; }
+#last footer { position: absolute; left: calc(var(--crop-x, 0px) + 4.2cqw); right: calc(var(--crop-x, 0px) + 4.2cqw); top: calc(var(--ridge) + 2.1cqw); bottom: calc(var(--crop-y, 0px) + 1.1cqw); font-family: "Inter Tight Variable", sans-serif; }
+#last .cols { display: grid; grid-template-columns: 14cqw 17.5cqw 16cqw 8cqw; gap: 2.2cqw; }
+#last h3 { margin: 0 0 0.55cqw; width: max-content; font-weight: 700; font-size: max(0.62rem, 0.72cqw); letter-spacing: 0.3em; text-transform: uppercase; color: #ffb27a; }
+#last ul { margin: 0; padding: 0; list-style: none; }
+#last li { width: max-content; font-weight: 550; font-size: max(0.8rem, 1.02cqw); line-height: 1.55; }
+#last li a { transition: color 0.25s ease; }
+@media (hover: hover) and (pointer: fine) { #last li a:hover, #last .small a:hover { color: #ff9a52; } }
+#last .small { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-weight: 500; font-size: max(0.7rem, 0.82cqw); }
+#last .small > * { opacity: 0; }
+/* the studio's credit, in the middle of the last line: its symbol, then the words; the name is
+   written as words, never set as a logo (Ashika Lab's rules) */
+#last .small .credit { display: inline-flex; align-items: center; gap: 0.55em; }
+#last .small .credit img { width: max(14px, 1.05cqw); height: auto; display: block; }
+/* the menu at the window's edge steps back here: the footer has the same four names */
+#type-cover .menu { transition: opacity 0.5s ease; }
+#type-cover .menu.gone { opacity: 0; pointer-events: none; }
+#type-cover .menu.gone a { pointer-events: none; }

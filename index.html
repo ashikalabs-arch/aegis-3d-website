@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Aegis Roofing &amp; Restoration</title>
+    <meta name="description" content="Roofs, repairs, gutters and solar for homes across Los Angeles. One storm, four gods, and the crew that comes the morning after." />
+    <meta name="theme-color" content="#0a1216" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta property="og:title" content="Aegis Roofing &amp; Restoration" />
+    <meta property="og:description" content="One storm, four gods, and the crew that comes the morning after." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/share.jpg" /> <!-- (give it the site's full address once the site has one) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- the type is set in src/ashika-type.css; ?classic in the address shows the site in its first type -->
+    <script>if (!/[?&]classic(=|&|$)/.test(location.search)) document.documentElement.classList.add("ashika");</script>
+    <style>
+      html, body { margin: 0; background: #0a1216; }
+      /* every card of the site has these same corners: the pictures, the panels, the warranty, the booking card. Buttons stay round-ended: they are buttons, not cards. */
+      :root { --corner: clamp(8px, 0.7vw, 14px); }
+      /* the stage is held in place over the window while the page scrolls under it. It keeps the picture's 16:9
+         shape and always covers the window, like a background set to "cover" */
+      #stage, #front { position: fixed; left: 50%; top: 50%; overflow: hidden; opacity: 0; transition: opacity 0.8s ease; }
+      /* three levels, back to front: the stage (the paintings), the paper pages that scroll up over it, and the
+         front (the menu, which stays in sight over both) */
+      #stage { z-index: 1; }
+      #front { z-index: 4; pointer-events: none; }
+      /* the page itself: empty lengths to scroll through. What shows on the stage follows the scroll (src/main.js) */
+      #scroll { overflow-x: clip; } /* a picture may hang half out of the window's side without widening the page */
+      #scroll section:not(.paper):not(.say):not(.over):not(.panel) { height: 100vh; height: 100svh; } /* a paper page, a sentence or words over a painting, and a panel, are as long as their own content */
+      #scroll #change-1 { height: 240vh; } /* how much scrolling the change from the cover into scene I takes */
+      #scroll #leaks-after { height: 118vh; } /* Poseidon again, after the panel: he dissolves into scene III here (its length is tied to DISSOLVE in main.js) */
+      #scroll #roof { height: 940vh; } /* the flight through Athena's temple, and the roof building itself */
+      #scroll #solar { height: 522vh; } /* Helios: the plug, the wave, the sun going down (main.js, SOLAR, SOLAR_PACE). With #finale it ends the page at BURN + LASTS windows from chapter III's foot: (BURN + LASTS + 1) x 100vh in all. It was 680vh, before the chapter was shortened by 1.4 */
+      #scroll #finale { height: 300vh; } /* the last screen: the hole, the bolt's light, the footer (main.js, BURN) */
+      #scroll #reveal-2 { height: 150vh; } /* scene II coming out from under chapter I's paper, its title passing */
+      #stage.ready, #front.ready { opacity: 1; }
+      #stage > *, #front > * { position: absolute; will-change: transform; }
+      /* the entrance: the night, the name, and a thread of light that fills while every scene is made ready behind it (main.js).
+         It moves by transform only, so it keeps gliding while the page is busy. */
+      /* the entrance, "the roof blueprint" (src/enter.js): drafting lines draw themselves on the night's dark, a roof's
+         outline over the name is the loading meter, and once it closes the dark burns open from its ridge */
+      #enter { position: fixed; inset: 0; z-index: 9; color: #f1e8d2; pointer-events: none; background: #0a1216; }
+      #enter.drawn { background: none; } /* (the canvas holds the dark from then on, so a hole can be burnt in it) */
+      #enter .dark, #enter .plan { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #enter .plan { overflow: visible; fill: none; transition: opacity 0.7s ease 0.15s; }
+      #enter .plan path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+      #enter .plan .guide { stroke: rgba(241, 232, 210, 0.3); stroke-width: 1; }
+      #enter .plan .dashed { stroke: rgba(241, 232, 210, 0.2); }
+      #enter .plan .faint { stroke: rgba(241, 232, 210, 0.17); }
+      #enter .plan .mark { stroke: rgba(255, 122, 31, 0.8); stroke-width: 1.5; }
+      #enter.drawing .plan .guide { animation: enter-draw 1.15s cubic-bezier(0.6, 0, 0.2, 1) var(--d) forwards; }
+      @keyframes enter-draw { to { stroke-dashoffset: 0; } }
+      #enter .plan .pitch { fill: rgba(255, 122, 31, 0.85); font: 700 11px "Inter Tight Variable", sans-serif; letter-spacing: 0.08em; opacity: 0; transition: opacity 0.6s ease 1.5s; }
+      #enter.drawing .plan .pitch { opacity: 1; }
+      #enter .plan .roof { stroke: #f1e8d2; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; transition: stroke-dashoffset 0.6s cubic-bezier(0.3, 0, 0.2, 1); }
+      #enter .name { position: absolute; left: 0; right: 0; top: var(--name-top, 52%); display: grid; justify-items: center; }
+      #enter .name b { font: 800 clamp(2rem, 4.4vw, 4.6rem)/1 "Fraunces Variable", serif; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; letter-spacing: 0.1em; text-indent: 0.1em; }
+      /* placed on the cover's own name (enter.js adds .on-cover): the same size and place */
+      #enter.on-cover .name { left: var(--name-left); right: auto; justify-items: start; }
+      #enter.on-cover .name b { font-size: var(--name-size); text-indent: 0; }
+      #enter.on-cover .name small { text-indent: 0; }
+      #enter .name small { margin-top: 1.1em; font: 700 clamp(0.62rem, 0.72vw, 0.85rem) "Inter Tight Variable", sans-serif; letter-spacing: 0.3em; text-indent: 0.3em; text-transform: uppercase; opacity: 0.7; }
+      #enter .spark { position: absolute; left: var(--apex-x, 50%); top: var(--apex-y, 30%); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #ffd9a0; box-shadow: 0 0 18px 8px rgba(255, 122, 31, 0.9), 0 0 60px 24px rgba(255, 90, 10, 0.45); opacity: 0; transform: scale(0); }
+      #enter.closing .spark { animation: enter-spark 0.75s ease-out 0.33s forwards; }
+      @keyframes enter-spark { 0% { opacity: 0; transform: scale(0); } 30% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: scale(2.6); } }
+      /* the name stays until the burn has passed it: it lies on the cover's own (which leans a little with the mouse), and
+         dissolves into it once the hole has uncovered it */
+      #enter .name small { transition: opacity 0.5s ease; }
+      #enter.burning .plan, #enter.burning .name small { opacity: 0; }
+      #enter .name { opacity: 0; } #enter.drawn .name { opacity: 1; transition: opacity 0.6s ease; } /* shown once it stands in its place (enter.js) */
+      #enter.passed .name { opacity: 0; transition: opacity 0.3s ease; }
+      #enter.open { visibility: hidden; }
+      /* every scene is drawn on this one surface: skies, figures, clouds (src/stage.js) */
+      #canvas { inset: 0; width: 100%; height: 100%; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="enter" role="status" aria-label="Loading">
+      <canvas class="dark"></canvas>
+      <svg class="plan" aria-hidden="true"><path class="roof" pathLength="1" /></svg>
+      <div class="name"><b>AEGIS</b><small>Roofing &amp; Restoration &middot; Los Angeles</small></div>
+      <span class="spark"></span>
+    </div>
+    <main id="scroll">
+      <section id="cover"></section>
+      <section id="change-1"></section>
+      <!-- chapter I's sentence: real page content that scrolls up over the painting, with the paper page pushing
+           it from below (styles: src/paper.css) -->
+      <section id="storm" class="say">
+        <p class="sentence"><span class="cap">W</span>hen the wind takes your shingles, we put them back.</p>
+        <!-- three pictures that arrive blown about by Aeolus's wind and are put back in a row as the page scrolls -->
+        <div class="say-row">
+          <figure class="card"><div class="flutter"><figcaption>The damage</figcaption><div class="frame"><img src="/img/paper-drone.webp" alt="A roof seen from above after a storm, each damaged place ringed in orange" /></div></div></figure>
+          <figure class="card"><div class="flutter"><figcaption>That night</figcaption><div class="frame"><img src="/img/paper-tarp.webp" alt="The house at night in the rain, an orange tarp stretched over part of its roof" /></div></div></figure>
+          <figure class="card"><div class="flutter"><figcaption>The repair</figcaption><div class="frame"><img src="/img/paper-fixed.webp" alt="The same house the next morning, its roof whole again, the tarp folded on the lawn" /></div></div></figure>
+        </div>
+      </section>
+      <!-- chapter I's paper page: real page content that scrolls up over the painting (styles: src/paper.css,
+           movement: src/paper.js). Its parchment and torn edges are drawn on the stage under it (src/tear.js). -->
+      <section id="paper-1" class="paper">
+        <!-- the page takes the damage: one window held while the page scrolls through the night (src/gale.js, src/gale.css) -->
+        <div class="gale">
+          <div class="gale-in">
+            <div class="gale-words">
+              <div class="gale-word on"><p class="label">Chapter I &middot; Storm Damage</p><h3>The wind does its worst at&nbsp;night.</h3></div>
+              <div class="gale-word"><p class="label">3:12 am</p><h3>It takes a piece of your&nbsp;roof.</h3><p>Gusts pass sixty. All it needs is one loose shingle.</p></div>
+              <div class="gale-word"><p class="label">3:20 am</p><h3>We&rsquo;re on our&nbsp;way.</h3><p>Somebody picks up the phone, day and night.</p></div>
+              <div class="gale-word"><p class="label">4:30 am</p><h3>Covered tonight.</h3><p>An orange tarp over the damage the same night. Rain or not, weekend or not.</p></div>
+              <div class="gale-word"><p class="label">Next morning</p><h3>Your claim, handled.</h3><p>We photograph it, write the report your insurer asks for, and meet the adjuster on your roof.</p></div>
+              <div class="gale-word"><p class="label">By Friday</p><h3>Whole again.</h3><p>Six nails in every shingle, and a drone photo to prove it.</p></div>
+            </div>
+            <div class="roofview" role="img" aria-label="The page seen as a roof from above. The wind tears a hole in it, and through the hole a living room shows, rain falling in, a bucket and a dog. An orange tarp is laid over it, and then new shingles close it.">
+              <div class="torn">
+                <div class="see"><img class="room" src="/img/storm-room.webp" alt="" /><canvas class="rain"></canvas></div>
+                <img class="hole" src="/img/storm-hole.webp" alt="" />
+              </div>
+              <canvas class="patch"></canvas>
+            </div>
+            <canvas class="cloth"></canvas>
+          </div>
+        </div>
+        <div class="after">
+          <ul class="also">
+            <li class="rise">Wind &amp; hail reports</li>
+            <li class="rise">Photo report for your insurer</li>
+            <li class="rise">Meeting the adjuster</li>
+            <li class="rise">Emergency tarping, 24/7</li>
+            <li class="rise">Gutters &amp; flashing checked</li>
+            <li class="rise">Free re&#8209;inspection after the repair</li>
+          </ul>
+          <p class="rise"><a class="cta" href="#book" data-job="Storm damage">Book an inspection</a></p>
+        </div>
+      </section>
+      <!-- chapter II. An empty length while scene II comes out from under the paper, then its sentence -->
+      <section id="reveal-2"></section>
+      <section id="leaks" class="say right">
+        <p class="sentence"><span class="cap">W</span>hen the rain finds a way in, we show it the way out.</p>
+      </section>
+      <!-- chapter II has no paper page: its content scrolls over
+           the live painting itself while Poseidon keeps pouring, then a wide panel rises over the painting -->
+      <section id="leaks-words" class="over">
+        <p class="label rise">Leak detection &amp; repair</p>
+        <h3 class="rise">Water always finds the low point. We find it first.</h3>
+        <p class="rise">A stain on your ceiling is rarely under the leak. We follow the water back to where it gets in, with a moisture meter and a thermal camera, before we touch a shingle.</p>
+        <p class="rise"><a class="go" href="#leaks-panel">Where a thousand gallons go <span aria-hidden="true">&darr;</span></a></p>
+      </section>
+      <section id="leaks-panel" class="panel">
+        <div class="panel-in">
+          <div class="panel-words">
+            <p class="label rise">Gutters &amp; downspouts</p>
+            <h3 class="rise">Every gallon, somewhere safe</h3>
+            <p class="rise">One inch of rain puts more than a thousand gallons on an ordinary roof. We size your gutters and downspouts for the heaviest storm, not the average one.</p>
+            <ul class="also">
+              <li class="rise">Leak detection &amp; repair</li>
+              <li class="rise">Flashing at chimneys &amp; skylights</li>
+              <li class="rise">Seamless gutters &amp; downspouts</li>
+              <li class="rise">Gutter guards</li>
+              <li class="rise">Fascia &amp; soffit repair</li>
+              <li class="rise">Yearly gutter cleaning</li>
+            </ul>
+            <p class="rise"><a class="cta" href="#book" data-job="A leak">Book a leak inspection</a></p>
+          </div>
+          <div class="gauge rise" role="img" aria-label="One inch of rain on a 2,000 square foot roof is 1,247 gallons of water">
+            <div class="water" aria-hidden="true"><i></i></div>
+            <div class="tracker-top"><span class="tracker-name">One inch of rain</span><span class="tracker-kind">2,000 sq&nbsp;ft roof</span></div>
+            <p class="gauge-number"><b>0</b><span>gallons</span></p>
+            <div class="tracker-bar"><i></i></div>
+            <ol>
+              <li class="good"><b></b><span>Clear gutters</span><em>carried 10&nbsp;ft from your walls</em></li>
+              <li class="bad"><b></b><span>Clogged gutters</span><em>over the edge, into your fascia</em></li>
+            </ol>
+          </div>
+        </div>
+        <p class="panel-foot">Seamless gutters, rolled in one piece to the length of your roof on our truck in your driveway: no joints along the run, nowhere for it to leak.</p>
+      </section>
+      <!-- the painting again, under the panel's foot: there Poseidon's scene dissolves into scene III (change.js, drawDissolve)
+ -->
+      <section id="leaks-after"></section>
+      <!-- chapter III. One long empty length: the flight through the temple follows it (src/temple.js), and at its end
+           the sentence comes up over the finished roof -->
+      <section id="roof">
+        <!-- the words that run through the middle of the flight, each about what is in view just then; --at is their
+             place in windows from the section's top, and the counts are the roof's own (src/aloft.css, main.js) -->
+        <div class="aloft beside" style="--at: 2.95">
+          <p class="layer">Athena's rule</p>
+          <h3>Down to the wood.</h3>
+          <p class="line">No new roof over an old one. Every layer comes off, so nothing rotten gets buried.</p>
+        </div>
+        <div class="aloft long" style="--at: 5.05">
+          <p class="layer">A roof, taken apart</p>
+          <h3>What&rsquo;s over your&nbsp;head</h3>
+          <p class="line">Four layers between your family and the next storm. This is how we lay them.</p>
+        </div>
+        <div class="aloft" style="--at: 6.05">
+          <p class="layer">Layer one</p>
+          <h3>Solid boards</h3>
+          <p class="line">Where the water got in, the wood is replaced. Nails need something to hold.</p>
+          <p class="tally"><b data-count="boards">0</b><span>boards down</span></p>
+        </div>
+        <div class="aloft" style="--at: 6.95">
+          <p class="layer">Layer two</p>
+          <h3>The raincoat</h3>
+          <p class="line">A waterproof sheet under every shingle. If one ever lifts, your ceiling never knows.</p>
+          <p class="tally"><b data-count="paper">0</b><span>square feet sealed</span></p>
+        </div>
+        <div class="aloft" style="--at: 7.9">
+          <p class="layer">Layer three</p>
+          <h3>The armor</h3>
+          <p class="line">Six nails in every shingle, not four. That is what holds when the Santa Anas blow.</p>
+          <p class="tally"><b data-count="shingles">0</b><span>shingles</span><b data-count="nails">0</b><span>nails</span></p>
+        </div>
+        <div class="aloft beside crown" style="--at: 8.94">
+          <p class="layer">Layer four</p>
+          <h3>The crown</h3>
+          <p class="line">Vented caps along the ridge, so the attic breathes and the roof lasts.</p>
+          <p class="tally"><b data-count="caps">0</b><span>ridge caps</span></p>
+        </div>
+      </section>
+      <section id="roof-say" class="say middle">
+        <p class="sentence"><span class="cap">W</span>hen a roof has held all it can, we raise a new one.</p>
+      </section>
+      <!-- chapter III's paper page: one house whose roof changes as the page scrolls (src/reroof.js, src/reroof.css),
+           then the sealed warranty, the list and the button -->
+      <section id="paper-3" class="paper">
+        <div class="pick">
+          <div class="pick-in">
+            <header>
+              <p class="label rise">Chapter III &middot; Roof Replacement</p>
+              <p class="statement rise">A roof you choose once.</p>
+            </header>
+            <div class="house" role="img" aria-label="A Los Angeles bungalow. As the page scrolls its roof is taken off to the boards and laid again, in shingle, metal, clay tile and slate.">
+              <img src="/img/paper-house.webp" alt="" />
+              <canvas></canvas>
+            </div>
+            <div class="choice">
+              <ul class="roofs">
+                <li><a href="#paper-3" class="on">Asphalt shingle</a></li>
+                <li><a href="#paper-3">Standing&#8209;seam metal</a></li>
+                <li><a href="#paper-3">Clay tile</a></li>
+                <li><a href="#paper-3">Slate</a></li>
+              </ul>
+              <div class="notes">
+                <div class="roof-note on"><b>25&ndash;30</b><small>years</small><p>The roof on most homes here. Honest, quiet, and the easiest on your budget.</p></div>
+                <div class="roof-note"><b>40&ndash;70</b><small>years</small><p>Long steel panels, every screw hidden. Light on the house, and it will not burn.</p></div>
+                <div class="roof-note"><b>50+</b><small>years</small><p>The roof Los Angeles grew up under. It is heavy, so we check the frame first.</p></div>
+                <div class="roof-note"><b>75+</b><small>years</small><p>Real stone, split by hand. Your grandchildren will not have to think about it.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="deed-place">
+          <!-- the warranty's fifty years, running behind the seal while it turns in the air (src/years.js) -->
+          <div class="years" aria-hidden="true"><span>2</span><span>0</span><span class="reel"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></i></span><span class="reel"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></i></span></div>
+          <article class="deed">
+            <svg aria-hidden="true"></svg>
+            <p class="label">Aegis roof warranty</p>
+            <h3>Fifty years,<br />in writing.</h3>
+            <p class="promise">If it leaks, lifts or lets go because of how we laid it, we come back and put it right. No charge, no small print.</p>
+            <dl><div><dt>Laid</dt><dd>2026</dd></div><div><dt>Good until</dt><dd class="until">2076</dd></div><div><dt>Passes to</dt><dd>The next owner</dd></div></dl>
+            <div class="seal-shadow" aria-hidden="true"></div>
+            <img class="drips" src="/img/paper-seal-drips.webp" alt="" />
+            <canvas class="seal" role="img" aria-label="An orange wax seal with Athena's owl"></canvas>
+          </article>
+        </div>
+        <div class="last">
+          <ul class="also">
+            <li class="rise">Full tear&#8209;off, down to the wood</li>
+            <li class="rise">Deck boards checked &amp; replaced</li>
+            <li class="rise">Permits &amp; city inspection</li>
+            <li class="rise">New flashing, vents &amp; gutters</li>
+            <li class="rise">Yard swept with a magnet for nails</li>
+            <li class="rise">Monthly payments</li>
+          </ul>
+          <div id="book-here" class="booking"></div>
+        </div>
+      </section>
+      <!-- chapter IV, Solar: Helios comes out from under chapter III's paper. No paper of its own (the rhythm is paper,
+           painting, paper, painting): its words run over the painting, at the left, where his sky is empty.
+           --at is their place in windows from the section's top (src/sunny.css) -->
+      <section id="solar">
+        <div class="sunny woken" style="--at: 2.61">
+          <p class="sentence"><span class="cap">W</span>hen the sun comes back, we put it to&nbsp;work.</p>
+          <p class="tally"><b data-awake>0</b><span>panels awake</span></p>
+        </div>
+        <div class="sunny" style="--at: 3.41">
+          <p class="layer">Solar roofs</p>
+          <h3>Your roof, paid by the&nbsp;sun.</h3>
+          <p class="line">The crew that laid the roof lays the panels. One crew, one warranty, and nobody else&rsquo;s holes in it.</p>
+        </div>
+        <div class="sunny night" style="--at: 4.78">
+          <p class="layer">Home battery</p>
+          <h3>The sun goes home. Your lights stay&nbsp;on.</h3>
+          <p class="line">The battery on your wall keeps the day for the evening, and for the night the grid goes&nbsp;down.</p>
+          <p><a class="cta" href="#book" data-job="Solar">See what my roof can make</a></p>
+        </div>
+      </section>
+      <!-- the finale: only a length to scroll through. Its words are in #last, below (src/finale.js) -->
+      <section id="finale" aria-hidden="true"></section>
+    </main>
+    <div id="stage">
+      <canvas id="canvas"></canvas>
+      <!-- scene I's type: the chapter and its title (its sentence is page content now: #storm) -->
+      <div id="type-storm" class="type chapter">
+        <div class="block">
+          <div class="title">
+            <p class="numeral">Chapter I</p>
+            <h2>Storm Damage</h2>
+          </div>
+        </div>
+      </div>
+      <!-- scene II's type -->
+      <div id="type-leaks" class="type chapter">
+        <div class="block">
+          <div class="title">
+            <p class="numeral">Chapter II</p>
+            <h2>Leaks &amp; Gutters</h2>
+          </div>
+        </div>
+      </div>
+      <!-- scene III's type: the one daylight scene, so its type is ink, not cream -->
+      <div id="type-roof" class="type chapter ink">
+        <div class="block">
+          <div class="title">
+            <p class="numeral">Chapter III</p>
+            <h2>Roof Replacement</h2>
+          </div>
+        </div>
+      </div>
+      <div id="type-solar" class="type chapter ink">
+        <div class="block">
+          <div class="title">
+            <p class="numeral">Chapter IV</p>
+            <h2>Solar</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- in the bright chapter: a soft dark at the window's left and top, under the menu and the header (main.js turns it on) -->
+    <div id="shade" aria-hidden="true"></div>
+    <!-- the header: over everything, for the whole page (styles at the end of src/type.css) -->
+    <header id="bar">
+      <a class="bar-name" href="#cover">AEGIS<small>Roofing &amp; Restoration</small></a>
+      <div class="bar-side">
+        <a href="tel:+13235550142">(323) 555-0142</a>
+        <a class="bar-go" href="#book">Book an inspection</a>
+      </div>
+    </header>
+    <!-- the last screen: the headline rises from behind the roof's ridge, the footer is printed on its shingles (src/finale.js, src/last.css) -->
+    <div id="last">
+      <div class="up"><div class="sky">
+        <h2>Sleep through<br />the next one.</h2>
+        <p>Aegis: the shield of Zeus. Ours goes on your&nbsp;roof.</p>
+        <a class="cta" href="#book">Book an inspection</a>
+      </div></div>
+      <img class="man" src="/img/scene5-roofer.webp" alt="" />
+      <footer>
+        <div class="cols">
+          <div><h3 data-lit>Services</h3><ul><li data-lit><a href="#storm">Storm Damage</a></li><li data-lit><a href="#leaks">Leaks &amp; Gutters</a></li><li data-lit><a href="#roof">Roof Replacement</a></li><li data-lit><a href="#solar">Solar</a></li></ul></div>
+          <div><h3 data-lit>Call</h3><ul><li data-lit><a href="tel:+13235550142">(323) 555-0142</a></li><li data-lit>Storm line, day and night</li><li data-lit>Text us a photo of the roof</li></ul></div>
+          <div><h3 data-lit>Hours</h3><ul><li data-lit>Monday to Saturday</li><li data-lit>7 am to 7 pm</li><li data-lit>All of Los Angeles</li></ul></div>
+          <div><h3 data-lit>Follow</h3><ul><li data-lit>Instagram</li><li data-lit>TikTok</li></ul></div>
+        </div>
+        <div class="small"><span data-lit>&copy; 2026 AEGIS Roofing &amp; Restoration</span><span class="credit" data-lit><img src="/img/ashika-lab-symbol.svg" alt="" width="16" height="16" />Designed &amp; built by Ashika Lab</span><a data-lit href="#cover">Back to the storm &uarr;</a></div>
+      </footer>
+    </div>
+    <!-- the front: over the paintings AND over the paper pages -->
+    <div id="front">
+      <!-- the cover's type: in the air in front of everything (styles: src/type.css).
+           One centred pyramid: the name, what the company does, then the menu of the page's sections. -->
+      <div id="type-cover" class="type">
+        <!-- the house: the words stand in a thin house drawn in the painting itself, behind Zeus's hand
+             (its lines: cover.js; its place: HOUSE in cover.js, which sets this box). The opening's roof becomes its
+             roof, its walls come down as the dark burns away, and on the first scroll it folds into the ruler. -->
+        <div class="house">
+          <div class="head"><h1 class="name">AEGIS</h1><p class="trade">Roofing &amp; Restoration</p></div>
+          <div class="foot">
+            <p class="does">Roofs, repairs, gutters &amp; solar<br />for homes across Los Angeles</p>
+            <nav class="menu" aria-label="Sections">
+              <a href="#storm"><b class="title">Storm Damage</b><small>Aeolus</small></a>
+              <a href="#leaks"><b class="title">Leaks &amp; Gutters</b><small>Poseidon</small></a>
+              <a href="#roof"><b class="title">Roof Replacement</b><small>Athena</small></a>
+              <a href="#solar"><b class="title">Solar</b><small>Helios</small></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- the ruler down the window's left side: the page's progress, the four chapters on four equal parts of it
+. The menu's names land on its marks; drawn and moved by src/main.js, styles in src/type.css. -->
+    <div id="ruler" aria-hidden="true">
+      <div class="ruler-draw">
+        <div class="ruler-ticks"><span class="dim"><i class="edge"></i><i class="mark"></i></span><span class="lit"><i class="edge"></i><i class="mark"></i></span></div>
+        <b class="ruler-needle"></b>
+      </div>
+    </div>
+    <!-- the booking card every button opens; a copy of it lies at the foot of chapter III's paper (src/book.js) -->
+    <dialog id="book" class="booking" aria-labelledby="book-title">
+      <button class="shut" type="button" aria-label="Close">&times;</button>
+      <div class="slip">
+        <form>
+          <p class="label">Free roof inspection</p>
+          <h2 id="book-title">Tell us where to climb.</h2>
+          <fieldset aria-label="What is it about?">
+            <label><input type="radio" name="job" value="Storm damage" /><span>Storm damage</span></label>
+            <label><input type="radio" name="job" value="A leak" /><span>A leak</span></label>
+            <label><input type="radio" name="job" value="A new roof" /><span>A new roof</span></label>
+            <label><input type="radio" name="job" value="Solar" /><span>Solar</span></label>
+            <label><input type="radio" name="job" value="Not sure yet" checked /><span>Not sure yet</span></label>
+          </fieldset>
+          <div class="fields">
+            <label>Your name<input name="name" autocomplete="name" required /></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel" required /></label>
+            <label>Address of the roof<input name="address" autocomplete="street-address" required /></label>
+          </div>
+          <div class="send"><button class="go">Book it</button><a href="tel:+13235550142">or call (323) 555-0142</a></div>
+          <p class="small">This is a showcase site. Nothing you type here is sent or kept.</p>
+        </form>
+        <div class="done" role="status">
+          <p class="label">Sealed</p>
+          <h2>See you on the roof, <span class="who"></span>.</h2>
+          <p>On a real site, this is where your visit would be confirmed.</p>
+        </div>
+      </div>
+      <img class="wax" src="/img/paper-seal.webp" alt="" />
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+/* The paper page: after a chapter's painting, a page of warm parchment with a torn, glowing upper edge
+   scrolls up over it and carries the chapter's real content. It is ordinary page content (it scrolls by itself,
+   nothing drives it), lying over the stage and under the menu. It runs about
+   two and a half screens. Sizes are in vw / vh: this page is laid out to the window, not to
+   the 16:9 stage. */
+.paper {
+  --ink: #1d1a16; --soft: #4a4338; --faint: rgba(40, 25, 5, 0.16); --orange: #f26a12;
+  position: relative; z-index: 2;
+  padding: 10vh 7vw 18vh 17vw; /* the wide left margin keeps clear of the menu at the window's edge */
+  color: var(--ink);
+  /* no background of its own: the parchment and its torn, living edges are drawn on the stage under this content
+     (src/tear.js) */
+  font-family: "Inter Tight Variable", sans-serif;
+}
+.paper .opening { min-height: 74vh; display: flex; flex-direction: column; justify-content: center; max-width: 64vw; }
+.paper .label { margin: 0 0 2.4vh; font-weight: 600; font-size: clamp(0.72rem, 0.82vw, 0.95rem); letter-spacing: 0.3em; text-transform: uppercase; color: #8a6532; }
+.paper .statement {
+  margin: 0;
+  font-family: "Fraunces Variable", serif; font-weight: 700; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-size: clamp(2.4rem, 5.7vw, 6.4rem); line-height: 1.02; letter-spacing: -0.022em;
+}
+
+.paper .block { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 6vw; align-items: center; min-height: 86vh; }
+.paper .block.flip { grid-template-columns: 1.1fr 0.9fr; }
+.paper .count { margin: 0 0 1.2vh; font-family: "Fraunces Variable", serif; font-style: italic; font-weight: 400; font-size: clamp(1rem, 1.4vw, 1.5rem); color: var(--orange); }
+.paper h3 {
+  margin: 0;
+  font-family: "Fraunces Variable", serif; font-weight: 700; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-size: clamp(1.8rem, 3.5vw, 3.9rem); line-height: 1.04; letter-spacing: -0.018em;
+}
+.paper .words p:not(.count) { margin: 2.2vh 0 0; max-width: 27em; font-size: clamp(1rem, 1.3vw, 1.4rem); line-height: 1.5; color: var(--soft); }
+
+/* a picture: the print's own paper margin is cropped away by drawing it a little larger than its frame */
+.paper .picture { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--corner); box-shadow: 0 2.4vw 4vw -2.2vw rgba(40, 25, 5, 0.55), 0 0 0 1px var(--faint); }
+.paper .picture img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); will-change: transform; }
+
+/* a picture not made yet: its place kept, with what it will show */
+.paper .picture.coming { display: grid; place-items: center; padding: 3vw; background: repeating-linear-gradient(135deg, rgba(40, 25, 5, 0.05) 0 1px, transparent 1px 12px), #e6dac1; box-shadow: inset 0 0 0 1px var(--faint); }
+.paper .picture.coming figcaption { max-width: 24em; text-align: center; font-size: clamp(0.8rem, 0.95vw, 1rem); line-height: 1.5; color: #8a6532; }
+
+/* (the rain gauge left the paper with chapter II's paper page: it is in chapter II's panel, src/over.css) */
+
+/* the claim tracker: built in code; its steps tick over one by one as the page scrolls */
+.paper .tracker { padding: 2.4vw 2.6vw 2vw; background: #fbf6ea; border-radius: var(--corner); box-shadow: 0 2.4vw 4vw -2.2vw rgba(40, 25, 5, 0.5), 0 0 0 1px var(--faint); }
+.paper .tracker-top { display: flex; justify-content: space-between; align-items: baseline; }
+.paper .tracker-name { font-weight: 700; font-size: clamp(1.05rem, 1.5vw, 1.6rem); }
+.paper .tracker-kind { font-weight: 600; font-size: clamp(0.7rem, 0.8vw, 0.9rem); letter-spacing: 0.2em; text-transform: uppercase; color: #8a6532; }
+.paper .tracker-bar { height: 0.35vw; min-height: 4px; margin: 1.6vw 0 0.6vw; border-radius: 99px; background: rgba(40, 25, 5, 0.1); overflow: hidden; }
+.paper .tracker-bar i { display: block; height: 100%; background: var(--orange); border-radius: 99px; transform: scaleX(0); transform-origin: left center; will-change: transform; }
+.paper .tracker ol { margin: 0; padding: 0; list-style: none; }
+.paper .tracker li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.1vw; padding: 1.15vw 0; border-top: 1px solid var(--faint); font-size: clamp(0.95rem, 1.2vw, 1.3rem); color: #8d8474; transition: color 0.35s ease; }
+.paper .tracker li:first-child { border-top: 0; }
+.paper .tracker li b { width: 1.5vw; height: 1.5vw; min-width: 18px; min-height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(40, 25, 5, 0.22); transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.paper .tracker li em { font-style: normal; font-size: 0.8em; opacity: 0; transition: opacity 0.35s ease; }
+.paper .tracker li.done { color: var(--ink); }
+.paper .tracker li.done b { background: var(--orange); box-shadow: none; transform: scale(1.08); }
+.paper .tracker li.done em { opacity: 0.6; }
+
+.paper .also { margin: 6vh 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 6vw; }
+.paper .also li { padding: 1.5vw 0; border-top: 1px solid var(--faint); font-weight: 500; font-size: clamp(1rem, 1.3vw, 1.4rem); }
+.paper .cta {
+  display: inline-block; margin-top: 7vh; padding: 1.05em 2.1em; border-radius: 999px;
+  background: #ff7a1f; color: var(--ink); text-decoration: none;
+  font-weight: 700; font-size: clamp(0.85rem, 1vw, 1.1rem); letter-spacing: 0.16em; text-transform: uppercase;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+@media (hover: hover) and (pointer: fine) { .paper .cta:hover { transform: translateY(-2px); background: #ff8c3a; } }
+
+/* the menu at the window's edge turns to ink, line by line, as the paper's edge passes each line (main.js) */
+#type-cover .menu.aside a.on-paper { color: #1d1a16; text-shadow: none; opacity: 1; }
+#type-cover .menu.aside a.on-paper.here { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { #type-cover .menu.aside a.on-paper:hover { opacity: 1; } }
+@media (hover: hover) and (pointer: fine) { #type-cover .menu.aside a.on-paper:hover { color: #f26a12; } }
+
+
+/* A chapter's sentence, over its painting. Large, in a light serif with one swung capital. It is ordinary
+   page content: it comes up from under the window after the chapter's title, and the paper page follows right
+   under it and pushes it on up.
+   Under it, three pictures act the sentence out: "When the wind
+   takes your shingles, we put them back." The blower blows them apart into shingles, and the shingles are laid back
+   into the row picture by picture as the page scrolls, each getting its label last. paper.js moves them; here is only
+   how they rest. */
+/* chapter II's figure stands at the left, so its sentence sits at the right: under the gutter, between his arm and the downspout */
+#scroll .say.right { padding-left: 45vw; padding-right: 20vw; }
+.say.right .sentence { font-size: 3.5vw; }
+#scroll .say {
+  position: relative; z-index: 3; pointer-events: none;
+  padding: 34vh 7vw 0 17vw;
+  color: #f1e8d2;
+}
+.say .sentence {
+  position: relative; z-index: 1; /* a picture blown across it passes behind the words, never over them */
+  margin: 0; max-width: 62vw;
+  font-family: "Fraunces Variable", serif; font-weight: 400; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-size: clamp(2rem, 4.5vw, 5rem); line-height: 1.04; letter-spacing: -0.028em;
+}
+.say .cap { font-style: italic; font-weight: 300; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; font-size: 1.75em; line-height: 0.7; margin-right: -0.02em; vertical-align: -0.06em; }
+.say .say-row { display: flex; gap: 1.5vw; margin: 5vh 0 -7vh; } /* the pictures' feet lie over the paper's torn edge */
+/* the drawing surface the shingles fly on (paper.js, setUpSay): in the stage, over the painting and under the chapter's
+   title, the size of the window and centred on it as the stage is */
+#stage > .gust { position: absolute; left: 50%; top: 50%; width: 100vw; height: 100vh; margin: -50vh 0 0 -50vw; pointer-events: none; will-change: transform; } /* (a layer of its own, so drawing on it never repaints the stage) */
+.say .card { margin: 0; width: 18.5vw; }
+.say .card figcaption { margin: 0 0 0.9vh; font-family: "Inter Tight Variable", sans-serif; font-weight: 600; font-size: clamp(0.62rem, 0.78vw, 0.9rem); letter-spacing: 0.26em; text-transform: uppercase; }
+.say .frame { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--corner); box-shadow: 0 2vw 4vw -1.6vw rgb(10 5 20 / calc(0.75 * var(--born, 1))), 0 0 0 1px rgb(255 250 235 / calc(0.25 * var(--born, 1))); }
+.say .frame img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); opacity: 0; will-change: opacity; } /* crops the print's own paper margin; shown by paper.js once its shingles are laid */
+
+/* chapter III's sentence comes up over the finished, dark roof, in the middle of the window, and comes to rest a
+   little above the middle: the chapter's last word, so larger than the other chapters' sentences */
+#scroll .say.middle { padding: 30vh 14vw 46vh 22vw; text-align: center; }
+.say.middle .sentence { color: #14233d; margin: 0 auto; max-width: none; font-size: clamp(2.6rem, 5.7vw, 6.8rem); text-wrap: balance; }

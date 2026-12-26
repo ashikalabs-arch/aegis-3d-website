@@ -1,0 +1,28 @@
+/* Phones and touch: the floor under the phone layout. The layout itself comes later. */
+
+html {
+  -webkit-tap-highlight-color: transparent; /* no grey flash over what a finger taps: each control shows its own press below */
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%; /* the phone does not enlarge the type when turned on its side */
+  overscroll-behavior-y: none; /* no rubber band past the cover or the footer: the page is a film with fixed ends */
+}
+
+/* a tap fires at once (no wait to see whether a second tap comes to zoom) */
+a, button, label, summary, [role="button"] { touch-action: manipulation; }
+
+/* controls are not text to select: a long press on them selects nothing and pops no menu */
+button, [role="button"], .cta, .bar-go, .go, #type-cover .menu a, #ruler, .booking fieldset span {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+
+/* the header keeps clear of the notch when the phone is on its side (with viewport-fit=cover in index.html) */
+#bar { padding-left: max(1.6vw, env(safe-area-inset-left, 0px)); padding-right: max(1.6vw, env(safe-area-inset-right, 0px)); }
+
+/* a finger has no hover (those wait for a mouse: each :hover sits in @media (hover: hover) and (pointer: fine)),
+   so a press shows at once under it, in the same orange the mouse's hover shows */
+@media (hover: none), (pointer: coarse) {
+  body .paper .cta:active, body .booking button.go:active, body .panel .cta:active, body .sunny .cta:active, body #last .cta:active,
+  #bar .bar-go:active, .over .go:active {
+    background: #ff7a1f; color: #1d1a16; transform: scale(0.97); transition-duration: 0.1s;
+  }
+  #type-cover .menu a:active .title, #last li a:active, #last .small a:active { color: #ff7a1f; }
+}

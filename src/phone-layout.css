@@ -1,0 +1,148 @@
+/* The phone layout: a phone held upright. On a computer the type is sized and placed by the painting (cqw, shares of
+   the stage); on an upright phone the window shows only the painting's middle third, so here every title and block of
+   words is sized and placed by the window itself: a left margin clear of the thin ruler, a right margin, and nothing
+   wider than the window. Loaded last (main.js), each rule a step more particular than the one it replaces.
+   --crop-x / --crop-y: what the window cuts off the stage at its sides and top (main.js), to place type on the stage's
+   levels from the window's own edges. --bars: how much Safari's bars cover at the window's foot while they are out. */
+@media (orientation: portrait) and (max-width: 600px) {
+  :root { --gl: 11vw; --gr: 6vw; --bars: calc(100lvh - 100svh); }
+
+  /* ---- the header: room from the window's edges */
+  html.ashika #bar { padding: 3.6vw 4vw; }
+  html.ashika #bar a { white-space: nowrap; }
+  html.ashika #bar .bar-name small { display: none; } /* (the name alone: with its line the header broke onto two lines) */
+  html.ashika #bar .bar-side { gap: 3.5vw; font-size: 3.1vw; }
+  html.ashika #bar .bar-go { padding: 0.75em 1.15em; }
+
+  /* ---- the ruler: thin, at the very edge; once chapter I has begun no name tags stand on it (they covered the words) */
+  html #ruler .ruler-draw { transform: scaleX(0.42); transform-origin: 0 0; }
+  html.ashika #type-cover .menu.aside.settled a .title { opacity: 0; }
+
+  /* ---- the cover's house (placed in the window by cover.js): words sized for the phone, clear of Zeus's fingertips */
+  html.ashika #type-cover .head { left: 15vw; top: 5vw; }
+  html.ashika #type-cover .name { font-size: 11vw; }
+  html.ashika #type-cover .trade { margin-top: 2vw; font-size: max(10px, 2.5vw); }
+  html.ashika #type-cover .foot { left: 15vw; right: 4.5vw; bottom: 4.5vw; }
+  html.ashika #type-cover .house .does { margin-bottom: 3.6vw; font-size: 3.4vw; line-height: 1.4; }
+  html.ashika #type-cover .menu { gap: 1.2vw; }
+  html.ashika #type-cover .menu a { column-gap: 2vw; }
+  html.ashika #type-cover .menu .title { font-size: max(10px, 2.55vw); }
+  html.ashika #type-cover .menu small { margin-top: 0; font-size: 2.9vw; }
+
+  /* ---- the four chapters' titles: across the window, from its left margin, on two lines where they need them */
+  html.ashika .chapter .block,
+  html.ashika #type-storm .block, html.ashika #type-leaks .block, html.ashika #type-roof .block, html.ashika #type-solar .block {
+    left: calc(var(--crop-x, 0px) + var(--gl)); right: calc(var(--crop-x, 0px) + var(--gr)); text-align: left;
+    bottom: calc(var(--crop-y, 0px) + var(--bars) + 10vh);
+  }
+  html.ashika .chapter h2,
+  html.ashika #type-storm h2, html.ashika #type-leaks h2, html.ashika #type-roof h2, html.ashika #type-solar h2 {
+    margin-top: 2vw; white-space: normal; font-size: 14vw; line-height: 0.92;
+  }
+  html.ashika .chapter .numeral { font-size: 2.9vw; letter-spacing: 0.24em; }
+
+  /* ---- the sentences that scroll over the paintings */
+  html.ashika #scroll .say { padding: 30vh var(--gr) 0 var(--gl); }
+  html.ashika #scroll .say.right { padding-left: var(--gl); padding-right: var(--gr); }
+  html.ashika #scroll .say.middle { padding: 26vh var(--gr) 40vh var(--gl); }
+  html.ashika .say .sentence, html.ashika .say.right .sentence, html.ashika .say.middle .sentence { max-width: none; font-size: 9.6vw; }
+  html.ashika .say .say-row { gap: 2.5vw; margin: 5vh 0 -5vh; }
+  html.ashika .say .card { width: calc((100vw - var(--gl) - var(--gr) - 5vw) / 3); }
+  html.ashika .say .card figcaption { font-size: 2.3vw; letter-spacing: 0.08em; }
+
+  /* ---- the paper pages: one column between the margins */
+  html.ashika .paper { padding-left: var(--gl); padding-right: var(--gr); }
+  html.ashika .paper .also { grid-template-columns: 1fr; margin-top: 4vh; }
+  html.ashika .paper .also li { padding: 3.2vw 0; }
+  html.ashika .paper .cta { margin-top: 5vh; }
+
+  /* chapter I's paper, the night held in the window: the words at the top, the roof with its hole under them */
+  html.ashika #paper-1 .gale-words { left: var(--gl); right: var(--gr); width: auto; top: 12vh; bottom: auto; grid-template-columns: 100%; align-content: start; }
+  html.ashika #paper-1 .gale-word, html.ashika #paper-1 .gale-word:first-child { width: auto; align-self: start; }
+  html.ashika #paper-1 .gale-word:first-child h3 { font-size: 11vw; }
+  html.ashika #paper-1 .gale-word:not(:first-child) h3 { font-size: 9.6vw; }
+  html.ashika #paper-1 .gale-word p:not(.label) { max-width: none; }
+  html.ashika #paper-1 .roofview { right: 3vw; top: auto; bottom: calc(5vh + var(--bars)); width: 94vw; transform: none; }
+  html.ashika #paper-1 .after { padding: 2vh var(--gr) 0 var(--gl); }
+
+  /* ---- chapter II: the words over Poseidon, then the panel in one column, the gauge under the words */
+  html.ashika #scroll .over { padding: 24vh var(--gr) 30vh var(--gl); }
+  html.ashika #scroll .panel { margin-left: 3vw; }
+  html.ashika .panel .panel-in { grid-template-columns: 100%; gap: 7vh; min-height: 0; padding: 10vh 6vw 6vh; }
+  html.ashika .panel .also { grid-template-columns: 1fr; }
+  html.ashika .panel .also li { padding: 3vw 0; }
+  html.ashika .panel .panel-foot { padding: 0 6vw 6vh; }
+  html.ashika .panel .gauge { padding: 6vw 6vw 5vw; }
+  html.ashika .panel .gauge-number { gap: 2.5vw; margin-top: 5vw; }
+  html.ashika .panel .gauge-number b { font-size: 21vw; }
+  html.ashika .panel .tracker-bar { height: 4px; margin: 4vw 0 2vw; }
+  html.ashika .panel .gauge li { grid-template-columns: auto 1fr; gap: 1vw 3vw; padding: 3vw 0; }
+  html.ashika .panel .gauge li em { grid-column: 2; text-align: left; }
+  html.ashika .panel .gauge .water::before { inset: 3.5vw 0 0; }
+  html.ashika .panel .gauge .water i { height: 3.6vw; }
+
+  /* ---- chapter III: the words in the temple, centred between the margins */
+  html.ashika .aloft, html.ashika .aloft.beside { left: var(--gl); right: var(--gr); width: auto; text-align: center; }
+  html.ashika .aloft h3 { font-size: 13vw; }
+  html.ashika .aloft.long h3, html.ashika .aloft.beside h3 { font-size: 11vw; }
+  html.ashika .aloft .layer, html.ashika .aloft.beside .layer { margin-bottom: 2.5vw; font-size: 2.8vw; letter-spacing: 0.24em; text-indent: 0.24em; }
+  html.ashika .aloft .line, html.ashika .aloft.beside .line { margin: 3vw auto 0; font-size: 4.6vw; }
+  html.ashika .aloft .tally { margin-top: 3vw; font-size: 3.6vw; }
+
+  /* chapter III's paper: the four roofs as a row of names over their notes, under the house */
+  html.ashika #paper-3 .pick header { left: var(--gl); right: var(--gr); top: 11vh; }
+  html.ashika #paper-3 .house { left: 0; right: 0; top: 28vh; bottom: auto; width: 100vw; }
+  html.ashika #paper-3 .choice { left: var(--gl); right: var(--gr); width: auto; bottom: calc(3vh + var(--bars)); }
+  html.ashika #paper-3 .roofs { display: flex; flex-wrap: wrap; gap: 1.5vw 5vw; }
+  html.ashika #paper-3 .roofs li { padding-left: 3.2vw; }
+  html.ashika #paper-3 .roofs a { padding: 1vw 0; font-size: 3.7vw; }
+  html.ashika #paper-3 .roofs a.on { transform: none; }
+  html.ashika #paper-3 .roofs a::before { left: -3.2vw; width: 1.8vw; height: 1.8vw; }
+  html.ashika #paper-3 .notes { margin-top: 2vh; padding-top: 2vh; }
+  html.ashika #paper-3 .roof-note b { font-size: 10vw; }
+  html.ashika #paper-3 .roof-note p { font-size: 4vw; }
+  /* the warranty: as wide as the window allows, its words at sizes a phone can read */
+  html.ashika #paper-3 .deed-place { padding: 62vh 5vw 26vh; }
+  html.ashika #paper-3 .years { left: 7vw; }
+  html.ashika #paper-3 .deed { width: 90vw; aspect-ratio: auto; padding: 10vw 6vw 9vw; }
+  html.ashika #paper-3 .deed .label { margin-bottom: 3vw; }
+  html.ashika #paper-3 .deed h3 { font-size: 9vw; }
+  html.ashika #paper-3 .deed p.promise { margin-top: 3.5vw; font-size: 3.6vw; }
+  html.ashika #paper-3 .deed { padding-bottom: 15vw; } /* (room under the three lines for the seal, which lands on the corner) */
+  html.ashika #paper-3 .deed dl { gap: 4.5vw; margin-top: 5vw; }
+  html.ashika #paper-3 .deed dt { font-size: 2.3vw; letter-spacing: 0.12em; }
+  html.ashika #paper-3 .deed dd { margin-top: 1vw; font-size: 3.6vw; }
+  html.ashika #paper-3 .last { padding: 4vh var(--gr) 0 var(--gl); gap: 6vh; }
+  html.ashika #book-here .slip { padding: 8vw 6vw 6vw; }
+  html.ashika #book-here h2 { margin: 2vw 0 5vw; }
+  html.ashika #book-here .small { margin-top: 4vw; }
+
+  /* ---- chapter IV: the framed words over Helios, as wide as the margins allow */
+  html.ashika .sunny, html.ashika .sunny.woken { --pad: 6vw; left: var(--gl); width: calc(100vw - var(--gl) - var(--gr)); }
+  html.ashika .sunny .layer { margin-bottom: 2.5vw; }
+  html.ashika .sunny .line { margin-top: 3.5vw; }
+  html.ashika .sunny .tally { gap: 2vw; margin-top: 4vw; }
+  html.ashika .sunny .cta { margin-top: 5vw; }
+  /* (on a phone the frames pass over Helios himself, not beside him: each is filled, so its words read over his face) */
+  html.ashika .sunny { background: rgba(252, 244, 226, 0.9); border-color: rgba(255, 255, 255, 0.95); }
+  html.ashika .sunny.night { background: rgba(22, 18, 52, 0.86); }
+
+  /* ---- the finale: the words in the sky inside the window, the footer on the shingles in two columns, clear of
+     Safari's bars (the hours and the two unlinked accounts wait for a computer: the shingles have no room for them) */
+  /* (the words stand at the right, clear of Zeus's arm, which reaches in from the left to set the bolt) */
+  html.ashika #last .sky { left: calc(var(--crop-x, 0px) + var(--gl)); right: calc(var(--crop-x, 0px) + var(--gr)); padding-top: calc(var(--crop-y, 0px) + 17vw); text-align: right; }
+  html.ashika #last h2 { font-size: 12vw; }
+  html.ashika #last .sky p { margin: 2.5vw 0 0 auto; max-width: 17em; font-size: 4vw; }
+  html.ashika #last .cta { margin-top: 4.5vw; font-size: 3.4vw; }
+  html.ashika #last footer { left: calc(var(--crop-x, 0px) + 5vw); right: calc(var(--crop-x, 0px) + 5vw); top: calc(var(--ridge) + 4vw); bottom: calc(var(--crop-y, 0px) + var(--bars) + 3vw); }
+  /* the footer is as tall as the shingles left in sight, which is less while Safari's bars are out: its type is sized
+     by that height (--f, in hundredths of the footer's own height), so it always fits, and its last line sits at its foot */
+  html.ashika #last footer { container-type: size; display: flex; flex-direction: column; }
+  html.ashika #last footer > * { --f: min(3.1vw, 9.2cqh); }
+  html.ashika #last .cols { grid-template-columns: 1fr 1fr; gap: 0 4vw; }
+  html.ashika #last .cols > :nth-child(n + 3) { display: none; }
+  html.ashika #last h3 { margin-bottom: 0.35em; font-size: calc(var(--f) * 0.75); }
+  html.ashika #last li { font-size: var(--f); line-height: 1.45; }
+  html.ashika #last .small { position: static; margin-top: auto; padding-top: 0.8em; display: grid; grid-template-columns: 1fr auto; gap: 0.3em 1em; font-size: calc(var(--f) * 0.85); }
+  html.ashika #last .small .credit { grid-column: 1 / -1; grid-row: 2; }
+}

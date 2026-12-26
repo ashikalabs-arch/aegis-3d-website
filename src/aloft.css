@@ -1,0 +1,35 @@
+/* The words that run through the middle of the flight in chapter III: large type in dark ink straight over the painting,
+   no paper under it, one for each thing in view just then, with a live count of what is on the roof so far (main.js).
+   It is page content, so it rides at the scroll's own speed; --at is its place, in windows from the section's top. */
+#scroll #roof { position: relative; z-index: 3; pointer-events: none; }
+.aloft {
+  position: absolute; top: calc(var(--at) * 100vh); left: 15vw; right: 5vw; text-align: center; color: #14233d;
+}
+/* the one chapter in full daylight: its words are dark ink, like its title, with nothing behind them */
+.aloft .layer { margin: 0 0 0.9vw; font-family: "Inter Tight Variable", sans-serif; font-weight: 600; font-size: clamp(0.8rem, 1.05vw, 1.2rem); letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; }
+.aloft h3 { margin: 0; font-family: "Fraunces Variable", serif; font-weight: 800; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; font-size: clamp(3.4rem, 9.2vw, 11rem); line-height: 0.95; letter-spacing: -0.03em; }
+.aloft .line { margin: 1.5vw auto 0; max-width: 25em; text-wrap: balance; font-family: "Fraunces Variable", serif; font-weight: 560; font-variation-settings: "opsz" 72; font-size: clamp(1.3rem, 2.15vw, 2.5rem); line-height: 1.22; letter-spacing: -0.012em; }
+.aloft .tally { margin: 1.7vw 0 0; font-family: "Inter Tight Variable", sans-serif; font-weight: 600; font-size: clamp(0.95rem, 1.35vw, 1.6rem); letter-spacing: 0.01em; }
+.aloft .tally b { font-weight: 800; font-size: 1.75em; color: #c2410c; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; margin-right: 0.18em; }
+.aloft .tally span + b { margin-left: 0.9em; }
+/* the longest headline, smaller, so it keeps air on both sides (at full size it ran almost from edge to edge) */
+.aloft.long h3 { font-size: clamp(2.8rem, 7.2vw, 8.6rem); }
+/* in the hall Athena stands in the middle, so these words keep to the left of her */
+.aloft.beside { left: 18vw; right: auto; width: 33vw; text-align: left; }
+.aloft.beside h3 { font-size: clamp(2.6rem, 5.4vw, 6.4rem); }
+.aloft.beside .layer { text-indent: 0; }
+.aloft.beside .line { margin-left: 0; font-size: clamp(1.15rem, 1.7vw, 2rem); }
+
+/* The ridge caps are laid straight down
+   the middle of the frame, where a centred title passes for half a window of scrolling, so the gun sat inside
+   "The crown". The crown's words stand at the side instead, as "Down to the wood." does at the flight's start: the
+   flight opens and closes with words beside the work. Both stand clear of the ruler's orange tag (21vw). */
+.aloft.beside { left: 19.5vw; width: 27vw; }
+.aloft.beside h3 { font-size: clamp(2.4rem, 5vw, 6rem); }
+/* the small line beside the work runs over the busiest parts of the painting (the frescoes, the red band, the fires):
+   a little larger, a little heavier and in the deepest ink, so it holds; and narrow enough to stay clear of Athena */
+html.ashika .aloft.beside .line { font-size: clamp(1.2rem, 1.85vw, 2.2rem); font-weight: 540; line-height: 1.22; color: #0b1528; }
+.aloft.crown { width: 28vw; }
+.aloft.crown .line { max-width: 25vw; }
+/* the menu's and the footer's link to chapter III lands where its title is in full view, not still under the frame */
+#scroll #roof { scroll-margin-top: -50vh; }
