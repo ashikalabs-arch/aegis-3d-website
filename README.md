@@ -1,5 +1,7 @@
 # Aegis: a roofing website, if Zeus ran the company
 
+**[Download the project (ZIP)](https://github.com/ashikalabs-arch/aegis-3d-website/archive/refs/heads/main.zip)** · **[How to open it](#how-to-download-and-open-it)** · **[Read the prompts](prompts/PROMPTS.md)**
+
 ![The cover: Zeus over Los Angeles at night, and a roofer on the ridge looking back at him](docs/cover.jpg)
 
 This is the whole project behind the Reel: the site, the 3D gods, the pictures and the prompts. It's free. Take it apart, change it, build your own.
@@ -8,13 +10,13 @@ Made by [Ashika Lab](https://www.instagram.com/ashikalab/), a design studio for 
 
 ![Aeolus with a leaf blower, Poseidon and the gutter, Athena's temple, the roof building itself, a house changing roofs, Helios plugging in the sun](docs/scenes.jpg)
 
-## Open it on your computer
+## How to download and open it
 
-You need a computer. On a phone you can read this page, but not run the project.
+You need a computer. On a phone you can read this page and the [prompts](prompts/PROMPTS.md), but not run the project. You don't need a GitHub account.
 
-1. **Install Node.js** (22.12 or newer) from [nodejs.org](https://nodejs.org). Take the version marked LTS and click through the installer.
-2. **[Download the project (ZIP)](https://github.com/ashikalabs-arch/aegis-3d-website/archive/refs/heads/main.zip)** and unzip it.
-3. **Open a terminal in the folder.** On a Mac: right-click the folder, then *Services*, *New Terminal at Folder*. On Windows: open the folder, right-click an empty spot, then *Open in Terminal*.
+1. **[Download the project (ZIP)](https://github.com/ashikalabs-arch/aegis-3d-website/archive/refs/heads/main.zip)**, about 48 MB. When it's done, double-click the file to unzip it (on Windows: right-click, *Extract All*).
+2. **Install Node.js**, the free program that runs the site on your computer: [nodejs.org](https://nodejs.org), the version marked LTS, and click through the installer.
+3. **Open a terminal in the unzipped folder** (`aegis-3d-website-main`). On a Mac: right-click the folder, then *Services*, *New Terminal at Folder*. On Windows: open the folder, right-click an empty spot, then *Open in Terminal*.
 4. Type these two lines, pressing Enter after each:
 
 ```bash
